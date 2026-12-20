@@ -6,10 +6,28 @@ import (
 	"github.com/aasanchez/ocpp201messages/authorize"
 	"github.com/aasanchez/ocpp201messages/bootnotification"
 	"github.com/aasanchez/ocpp201messages/clearcache"
+	"github.com/aasanchez/ocpp201messages/clearvariablemonitoring"
+	"github.com/aasanchez/ocpp201messages/customerinformation"
 	"github.com/aasanchez/ocpp201messages/datatransfer"
+	"github.com/aasanchez/ocpp201messages/getbasereport"
 	"github.com/aasanchez/ocpp201messages/getlocallistversion"
+	"github.com/aasanchez/ocpp201messages/getlog"
+	"github.com/aasanchez/ocpp201messages/getmonitoringreport"
+	"github.com/aasanchez/ocpp201messages/getreport"
+	"github.com/aasanchez/ocpp201messages/getvariables"
 	"github.com/aasanchez/ocpp201messages/heartbeat"
+	"github.com/aasanchez/ocpp201messages/logstatusnotification"
+	"github.com/aasanchez/ocpp201messages/notifycustomerinformation"
+	"github.com/aasanchez/ocpp201messages/notifyevent"
+	"github.com/aasanchez/ocpp201messages/notifymonitoringreport"
+	"github.com/aasanchez/ocpp201messages/notifyreport"
+	"github.com/aasanchez/ocpp201messages/reset"
 	"github.com/aasanchez/ocpp201messages/sendlocallist"
+	"github.com/aasanchez/ocpp201messages/setmonitoringbase"
+	"github.com/aasanchez/ocpp201messages/setmonitoringlevel"
+	"github.com/aasanchez/ocpp201messages/setnetworkprofile"
+	"github.com/aasanchez/ocpp201messages/setvariablemonitoring"
+	"github.com/aasanchez/ocpp201messages/setvariables"
 	"github.com/aasanchez/ocpp201messages/statusnotification"
 )
 
@@ -158,5 +176,345 @@ func TestPayload_StatusNotificationResponse(t *testing.T) {
 		t,
 		"StatusNotificationResponse",
 		roundTripResponse[statusnotification.Response],
+	)
+}
+
+func TestPayload_ClearVariableMonitoringRequest(t *testing.T) {
+	t.Parallel()
+
+	checkRoundTrip(
+		t,
+		"ClearVariableMonitoringRequest",
+		roundTripRequest[clearvariablemonitoring.Request],
+	)
+}
+
+func TestPayload_ClearVariableMonitoringResponse(t *testing.T) {
+	t.Parallel()
+
+	checkRoundTrip(
+		t,
+		"ClearVariableMonitoringResponse",
+		roundTripResponse[clearvariablemonitoring.Response],
+	)
+}
+
+func TestPayload_CustomerInformationRequest(t *testing.T) {
+	t.Parallel()
+
+	checkRoundTrip(
+		t,
+		"CustomerInformationRequest",
+		roundTripRequest[customerinformation.Request],
+	)
+}
+
+func TestPayload_CustomerInformationResponse(t *testing.T) {
+	t.Parallel()
+
+	checkRoundTrip(
+		t,
+		"CustomerInformationResponse",
+		roundTripResponse[customerinformation.Response],
+	)
+}
+
+func TestPayload_GetBaseReportRequest(t *testing.T) {
+	t.Parallel()
+
+	checkRoundTrip(
+		t,
+		"GetBaseReportRequest",
+		roundTripRequest[getbasereport.Request],
+	)
+}
+
+func TestPayload_GetBaseReportResponse(t *testing.T) {
+	t.Parallel()
+
+	checkRoundTrip(
+		t,
+		"GetBaseReportResponse",
+		roundTripResponse[getbasereport.Response],
+	)
+}
+
+func TestPayload_GetLogRequest(t *testing.T) {
+	t.Parallel()
+
+	checkRoundTrip(t, "GetLogRequest", roundTripRequest[getlog.Request])
+}
+
+func TestPayload_GetLogResponse(t *testing.T) {
+	t.Parallel()
+
+	checkRoundTrip(t, "GetLogResponse", roundTripResponse[getlog.Response])
+}
+
+func TestPayload_GetMonitoringReportRequest(t *testing.T) {
+	t.Parallel()
+
+	checkRoundTrip(
+		t,
+		"GetMonitoringReportRequest",
+		roundTripRequest[getmonitoringreport.Request],
+	)
+}
+
+func TestPayload_GetMonitoringReportResponse(t *testing.T) {
+	t.Parallel()
+
+	checkRoundTrip(
+		t,
+		"GetMonitoringReportResponse",
+		roundTripResponse[getmonitoringreport.Response],
+	)
+}
+
+func TestPayload_GetReportRequest(t *testing.T) {
+	t.Parallel()
+
+	checkRoundTrip(t, "GetReportRequest", roundTripRequest[getreport.Request])
+}
+
+func TestPayload_GetReportResponse(t *testing.T) {
+	t.Parallel()
+
+	checkRoundTrip(
+		t,
+		"GetReportResponse",
+		roundTripResponse[getreport.Response],
+	)
+}
+
+func TestPayload_GetVariablesRequest(t *testing.T) {
+	t.Parallel()
+
+	checkRoundTrip(
+		t,
+		"GetVariablesRequest",
+		roundTripRequest[getvariables.Request],
+	)
+}
+
+func TestPayload_GetVariablesResponse(t *testing.T) {
+	t.Parallel()
+
+	checkRoundTrip(
+		t,
+		"GetVariablesResponse",
+		roundTripResponse[getvariables.Response],
+	)
+}
+
+func TestPayload_LogStatusNotificationRequest(t *testing.T) {
+	t.Parallel()
+
+	checkRoundTrip(
+		t,
+		"LogStatusNotificationRequest",
+		roundTripRequest[logstatusnotification.Request],
+	)
+}
+
+func TestPayload_LogStatusNotificationResponse(t *testing.T) {
+	t.Parallel()
+
+	checkRoundTrip(
+		t,
+		"LogStatusNotificationResponse",
+		roundTripResponse[logstatusnotification.Response],
+	)
+}
+
+func TestPayload_NotifyCustomerInformationRequest(t *testing.T) {
+	t.Parallel()
+
+	checkRoundTrip(
+		t,
+		"NotifyCustomerInformationRequest",
+		roundTripRequest[notifycustomerinformation.Request],
+	)
+}
+
+func TestPayload_NotifyCustomerInformationResponse(t *testing.T) {
+	t.Parallel()
+
+	checkRoundTrip(
+		t,
+		"NotifyCustomerInformationResponse",
+		roundTripResponse[notifycustomerinformation.Response],
+	)
+}
+
+func TestPayload_NotifyEventRequest(t *testing.T) {
+	t.Parallel()
+
+	checkRoundTrip(
+		t,
+		"NotifyEventRequest",
+		roundTripRequest[notifyevent.Request],
+	)
+}
+
+func TestPayload_NotifyEventResponse(t *testing.T) {
+	t.Parallel()
+
+	checkRoundTrip(
+		t,
+		"NotifyEventResponse",
+		roundTripResponse[notifyevent.Response],
+	)
+}
+
+func TestPayload_NotifyMonitoringReportRequest(t *testing.T) {
+	t.Parallel()
+
+	checkRoundTrip(
+		t,
+		"NotifyMonitoringReportRequest",
+		roundTripRequest[notifymonitoringreport.Request],
+	)
+}
+
+func TestPayload_NotifyMonitoringReportResponse(t *testing.T) {
+	t.Parallel()
+
+	checkRoundTrip(
+		t,
+		"NotifyMonitoringReportResponse",
+		roundTripResponse[notifymonitoringreport.Response],
+	)
+}
+
+func TestPayload_NotifyReportRequest(t *testing.T) {
+	t.Parallel()
+
+	checkRoundTrip(
+		t,
+		"NotifyReportRequest",
+		roundTripRequest[notifyreport.Request],
+	)
+}
+
+func TestPayload_NotifyReportResponse(t *testing.T) {
+	t.Parallel()
+
+	checkRoundTrip(
+		t,
+		"NotifyReportResponse",
+		roundTripResponse[notifyreport.Response],
+	)
+}
+
+func TestPayload_ResetRequest(t *testing.T) {
+	t.Parallel()
+
+	checkRoundTrip(t, "ResetRequest", roundTripRequest[reset.Request])
+}
+
+func TestPayload_ResetResponse(t *testing.T) {
+	t.Parallel()
+
+	checkRoundTrip(t, "ResetResponse", roundTripResponse[reset.Response])
+}
+
+func TestPayload_SetMonitoringBaseRequest(t *testing.T) {
+	t.Parallel()
+
+	checkRoundTrip(
+		t,
+		"SetMonitoringBaseRequest",
+		roundTripRequest[setmonitoringbase.Request],
+	)
+}
+
+func TestPayload_SetMonitoringBaseResponse(t *testing.T) {
+	t.Parallel()
+
+	checkRoundTrip(
+		t,
+		"SetMonitoringBaseResponse",
+		roundTripResponse[setmonitoringbase.Response],
+	)
+}
+
+func TestPayload_SetMonitoringLevelRequest(t *testing.T) {
+	t.Parallel()
+
+	checkRoundTrip(
+		t,
+		"SetMonitoringLevelRequest",
+		roundTripRequest[setmonitoringlevel.Request],
+	)
+}
+
+func TestPayload_SetMonitoringLevelResponse(t *testing.T) {
+	t.Parallel()
+
+	checkRoundTrip(
+		t,
+		"SetMonitoringLevelResponse",
+		roundTripResponse[setmonitoringlevel.Response],
+	)
+}
+
+func TestPayload_SetNetworkProfileRequest(t *testing.T) {
+	t.Parallel()
+
+	checkRoundTrip(
+		t,
+		"SetNetworkProfileRequest",
+		roundTripRequest[setnetworkprofile.Request],
+	)
+}
+
+func TestPayload_SetNetworkProfileResponse(t *testing.T) {
+	t.Parallel()
+
+	checkRoundTrip(
+		t,
+		"SetNetworkProfileResponse",
+		roundTripResponse[setnetworkprofile.Response],
+	)
+}
+
+func TestPayload_SetVariableMonitoringRequest(t *testing.T) {
+	t.Parallel()
+
+	checkRoundTrip(
+		t,
+		"SetVariableMonitoringRequest",
+		roundTripRequest[setvariablemonitoring.Request],
+	)
+}
+
+func TestPayload_SetVariableMonitoringResponse(t *testing.T) {
+	t.Parallel()
+
+	checkRoundTrip(
+		t,
+		"SetVariableMonitoringResponse",
+		roundTripResponse[setvariablemonitoring.Response],
+	)
+}
+
+func TestPayload_SetVariablesRequest(t *testing.T) {
+	t.Parallel()
+
+	checkRoundTrip(
+		t,
+		"SetVariablesRequest",
+		roundTripRequest[setvariables.Request],
+	)
+}
+
+func TestPayload_SetVariablesResponse(t *testing.T) {
+	t.Parallel()
+
+	checkRoundTrip(
+		t,
+		"SetVariablesResponse",
+		roundTripResponse[setvariables.Response],
 	)
 }

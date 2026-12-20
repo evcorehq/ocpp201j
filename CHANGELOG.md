@@ -33,6 +33,14 @@ with the section names of Conventional Changelog. The project follows
   core messages: Authorize, BootNotification, ClearCache, DataTransfer,
   GetLocalListVersion, Heartbeat, SendLocalList and StatusNotification.
   ([#3])
+- Add the payload codec of the provisioning messages:
+  ClearVariableMonitoring, CustomerInformation, GetBaseReport, GetLog,
+  GetMonitoringReport, GetReport, GetVariables, LogStatusNotification,
+  NotifyCustomerInformation, NotifyEvent, NotifyMonitoringReport,
+  NotifyReport, Reset, SetMonitoringBase, SetMonitoringLevel,
+  SetNetworkProfile, SetVariableMonitoring and SetVariables. It adds the
+  field types boolean and decimal: a decimal with an exponent, such as
+  1.5e1, is read in decimal notation. ([#4])
 
 ### Build System
 
@@ -44,3 +52,4 @@ with the section names of Conventional Changelog. The project follows
 [#1]: https://github.com/evcorehq/ocpp201j/pull/1
 [#2]: https://github.com/evcorehq/ocpp201j/pull/2
 [#3]: https://github.com/evcorehq/ocpp201j/pull/3
+[#4]: https://github.com/evcorehq/ocpp201j/pull/4
