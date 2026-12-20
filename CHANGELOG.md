@@ -59,6 +59,14 @@ with the section names of Conventional Changelog. The project follows
   NotifyDisplayMessages, PublishFirmware, PublishFirmwareStatusNotification,
   SetDisplayMessage, UnpublishFirmware and UpdateFirmware. ([#8])
 
+### Tests
+
+- Add the schema conformance tests: a copy of the 128 JSON schemas of
+  Part 3 in `tests/testdata/schemas`, and a test that checks each codec
+  against its schema, one field at a time (missing required field,
+  undefined field, empty optional field, wrong JSON type, maxLength, enum,
+  date-time, integer fraction, minimum and maximum, and maxItems). ([#9])
+
 ### Build System
 
 - Add the Go module `github.com/evcorehq/ocpp201j`, with the Makefile, lint
@@ -74,3 +82,4 @@ with the section names of Conventional Changelog. The project follows
 [#6]: https://github.com/evcorehq/ocpp201j/pull/6
 [#7]: https://github.com/evcorehq/ocpp201j/pull/7
 [#8]: https://github.com/evcorehq/ocpp201j/pull/8
+[#9]: https://github.com/evcorehq/ocpp201j/pull/9
