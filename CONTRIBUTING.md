@@ -66,7 +66,8 @@ Run them locally with:
 - Race: `make test-race` (`./tests_race`, build tag `race`)
 - Bench: `make test-bench` (`./tests_benchmark`, build tag `bench`)
 
-`FuzzDecodePayload` fuzzes `DecodePayload` of all 128 payloads. Each input
+The payload fuzzers decode each of the 128 payloads with `DecodeRequest` or
+`DecodeResponse`. Each input
 that decodes must encode, and the encoded payload must decode and encode
 again to the same bytes. Each error must hold a `*PayloadError` with an
 ErrorCode of Table 8.

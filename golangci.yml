@@ -87,6 +87,29 @@ linters:
           - revive
         text: "line-length-limit"
         source: '^\s+\w+ \w+ = "[^"]*"$'
+      # A field of the JSON form of a message or class has the field name
+      # of the spec in its tag, and gofmt aligns the fields of a struct,
+      # so such a line cannot be wrapped.
+      - linters:
+          - revive
+        text: "line-length-limit"
+        source: '^\s+\w+\s+[\w.*\[\]]+\s+`json:"[^"]*"`$'
+      # The JSON names are the field names of Part 2 and of the JSON
+      # schemas of Part 3, such as responderURL.
+      - path: (classes|payload)_\w+\.go
+        linters:
+          - tagliatelle
+      # The codec reads and writes each field by the name that Part 2 and
+      # the JSON schemas give it, so that the code reads like the schema.
+      - path: (classes|payload)_\w+\.go
+        linters:
+          - revive
+        text: "add-constant: string literal"
+      # The codec of every message has the same shape, and so do the sets
+      # of requests and responses: they differ only in their names.
+      - path: payload(_\w+)?\.go
+        linters:
+          - dupl
       # The "// Output:" comment of an example must match the printed text
       # line by line, so a long output line cannot be wrapped.
       - path: example.*_test\.go
