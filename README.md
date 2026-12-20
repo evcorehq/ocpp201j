@@ -51,6 +51,85 @@ The exported API follows [Semantic Versioning](https://semver.org/). The
 module path has no major-version suffix. [CHANGELOG.md](CHANGELOG.md) lists
 each change and how to upgrade.
 
+## Usage
+
+The OCPP-J message structures (Part 4, section 4.2):
+
+```text
+CALL:       [<MessageTypeId>, "<MessageId>", "<Action>", {<Payload>}]
+CALLRESULT: [<MessageTypeId>, "<MessageId>", {<Payload>}]
+CALLERROR:  [<MessageTypeId>, "<MessageId>", "<errorCode>",
+             "<errorDescription>", {<errorDetails>}]
+```
+
+A CALLRESULT does not carry the Action: the receiver knows it from the CALL
+with the same MessageId.
+
+### Parse an incoming message
+
+```go
+message, err := ocpp201j.Parse(data)
+if err != nil {
+    // Each broken rule is a *ocpp201j.ValidationError with the element,
+    // the spec text of the rule and its section.
+    return err
+}
+
+switch message := message.(type) {
+case ocpp201j.Call:
+    fmt.Println(message.MessageId(), message.Action()) // 19223201 BootNotification
+case ocpp201j.CallResult:
+    // the response to the CALL with the same MessageId
+case ocpp201j.CallError:
+    fmt.Println(message.ErrorCode(), message.ErrorDescription())
+}
+```
+
+### Build a CALLERROR
+
+```go
+messageId, err := ocpp201j.NewMessageId("162376037")
+if err != nil {
+    return err
+}
+
+callError, err := ocpp201j.NewCallError(
+    messageId,
+    ocpp201j.ErrorCodeNotSupported,
+    "SetDisplayMessageRequest not supported",
+    json.RawMessage(`{}`),
+)
+if err != nil {
+    return err
+}
+
+data, err := json.Marshal(callError)
+// [4,"162376037","NotSupported","SetDisplayMessageRequest not supported",{}]
+```
+
+### Error handling
+
+Every rule that a message breaks is a `*ocpp201j.ValidationError` with the
+element (`Field`), the exact spec text (`Rule`) and the Part 4 section
+(`Section`). It wraps one of two sentinel errors:
+
+```go
+_, err := ocpp201j.Parse(data)
+switch {
+case errors.Is(err, ocpp201j.ErrUnsupportedMessageType):
+    // the Message Type Number is not 2, 3 or 4: ignore the whole message
+    // (section 4.1.3, errata 2026-09 item 4.1)
+case errors.Is(err, ocpp201j.ErrInvalidMessage):
+    // the message breaks another rule of section 4
+}
+```
+
+`Error()` never prints the rejected value, only its length; read the `Value`
+field where your application decides it is safe.
+
+The godoc on [pkg.go.dev](https://pkg.go.dev/github.com/evcorehq/ocpp201j)
+lists every function, type and error, with runnable examples.
+
 ## Design Principles
 
 1. **Spec first** - Every rule cites its section, table or errata item of
@@ -61,6 +140,22 @@ each change and how to upgrade.
 5. **No Panics** - Library never panics, logs or exits; all errors returned
 6. **No workflow** - Connections, timeouts and request matching belong to the
    application
+
+## Spec Coverage
+
+| OCPP 2.0.1 Part 4 | Status |
+|---|---|
+| 4.1 A message is a JSON array (the wrapper) | Checked by `Parse` |
+| 4.1.2 Valid JSON encoded with UTF-8 | Checked by `Parse` and the constructors |
+| 4.1.3 Message Type Numbers 2, 3 and 4 (Table 3); ignore any other (errata 2026-09, item 4.1) | Checked by `Parse` (`ErrUnsupportedMessageType`) |
+| 4.1.4 Message ID: string[36] (Table 4) | Checked by `Parse` and `NewMessageId` |
+| 4.1.4 Message ID unique per sender, equal in the response | Not checked: needs the history of the sender |
+| 4.1.5 Payload a JSON object, or null when there is no payload | Checked by `Parse`, `NewCall` and `NewCallResult` |
+| 4.1.6, 4.2.1 CALL: 4 elements, Action a case-sensitive string (Table 5) | Checked by `Parse` and `NewCall`; `Action.IsValid` for the 64 messages |
+| 4.2.2 CALLRESULT: 3 elements (Table 6) | Checked by `Parse` and `NewCallResult` |
+| 4.2.3 CALLERROR: 5 elements, ErrorCode of Table 8, errorDescription string[255], errorDetails a JSON object (Table 7) | Checked by `Parse` and `NewCallError` |
+| 4.3 Table 8, MessageTypeNotSupported deprecated (errata 2026-09, item 4.2) | `ErrorCode`, `ErrorCodeMessageTypeNotSupported` marked Deprecated |
+| 7 Signed messages | Not implemented: optional |
 
 ## Development
 
@@ -85,6 +180,16 @@ make release-check  # Exported API changes since the latest release
 make pkgsite        # Local documentation server on port 8080
 ```
 
+### Test suites
+
+`go test ./...` runs the unit tests and the example tests. The opt-in
+suites need a build tag, so a plain `go test ./...` leaves them out:
+
+- Fuzz tests: `./tests_fuzz`, build tag `fuzz` (`make test-fuzz`).
+- Benchmarks: `./tests_benchmark`, build tag `bench` (`make test-bench`).
+- Race tests: `./tests_race`, build tag `race`. `make test-race` runs them
+  and every other test with the race detector.
+
 ### CI
 
 GitHub Actions runs the same workflows as in the other OCPP libraries: CI
@@ -92,6 +197,17 @@ GitHub Actions runs the same workflows as in the other OCPP libraries: CI
 also with `GOARCH=386`, docs smoke with markdownlint, API diff, required
 checks), Dependency Review, Weekly Security, Weekly, Go Report Card and
 Release.
+
+### Project Structure
+
+```text
+.
+├── *.go               # The package: Parse, Call, CallResult, CallError,
+│                      # MessageType, MessageId, Action, ErrorCode, errors
+├── example_*_test.go  # Runnable examples shown on pkg.go.dev
+├── tests/             # Public API tests (black-box)
+└── scripts/           # Release and CI helper scripts
+```
 
 ## Documentation
 

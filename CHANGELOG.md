@@ -8,6 +8,21 @@ with the section names of Conventional Changelog. The project follows
 
 ## [Unreleased]
 
+### Features
+
+- Add the RPC framework of Part 4, section 4: `Parse`, `Call`,
+  `CallResult`, `CallError` with `NewCall`, `NewCallResult` and
+  `NewCallError`, `MessageType` (Table 3), `MessageId` (Table 4), `Action`
+  with the 64 messages of OCPP 2.0.1 (Table 5), `ErrorCode` with the 12
+  codes of Table 8 and `ParseErrorCode`, and the errors
+  `ValidationError`, `ErrInvalidMessage` and `ErrUnsupportedMessageType`.
+  Parse checks UTF-8 (section 4.1.2), a Payload that is an object or null
+  (section 4.1.5), an errorDescription of at most 255 characters and an
+  errorDetails object (Table 7). An unknown Message Type Number wraps
+  `ErrUnsupportedMessageType`, so the application ignores the message
+  (errata 2026-09, item 4.1). `ErrorCodeMessageTypeNotSupported` is
+  deprecated (errata 2026-09, item 4.2). ([#2])
+
 ### Build System
 
 - Add the Go module `github.com/evcorehq/ocpp201j`, with the Makefile, lint
@@ -16,3 +31,4 @@ with the section names of Conventional Changelog. The project follows
 
 [Unreleased]: https://github.com/evcorehq/ocpp201j/commits/main
 [#1]: https://github.com/evcorehq/ocpp201j/pull/1
+[#2]: https://github.com/evcorehq/ocpp201j/pull/2
