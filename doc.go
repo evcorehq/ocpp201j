@@ -52,6 +52,28 @@
 // which check the rules of Part 2. Each fault is a [*PayloadError] that
 // names the ErrorCode of Table 8 to answer with.
 //
+// # Signed messages
+//
+// [Sign] wraps a [Call] in the signed message of section 7.1: the Action
+// gets "-Signed" appended, and the Payload becomes a JWS in the Flattened
+// JWS JSON Serialization (RFC 7515), signed with ES256, RS256 or RS384
+// (section 7.3). [ExtractSigned] returns the encapsulated normal Call and
+// its [Signature]; [Signature.Verify] checks the signature with the public
+// key of the signer. Section 7.2 makes that check optional. The signatures
+// use only the Go standard library.
+//
+// Section 7 leaves three points open, and the package reads them this way:
+//   - The signed message keeps the 4 elements of section 4.2.1. The
+//     "{<Extension>}" element of the format in section 7.1 appears nowhere
+//     else in Part 4, and errata 2026-09 item 4.3 removes the extension
+//     fallback mechanism, so the package does not add it.
+//   - A CALLRESULT or CALLERROR has no Action to append "-Signed" to, so
+//     only a CALL can be signed. Section 7.2 asks for "a signed reply", but
+//     gives no format for it.
+//   - The header field "OCPPMessageTypedId" contains "the message ID
+//     (<MessageTypeId>)". Sign writes the Message Type Number, and
+//     ExtractSigned accepts the Message Type Number or the MessageId.
+//
 // # Connections
 //
 // The package does not open connections, but it names what Part 4 gives
@@ -80,6 +102,5 @@
 // progress, apply timeouts or decide when to send a CALLERROR: that is the
 // work of the application. The rules of the OCPP 2.0.1 messages and
 // datatypes (Part 2) belong to github.com/aasanchez/ocpp201messages and
-// github.com/aasanchez/ocpp201types. Signed messages (section 7) are
-// optional, and this package does not implement them.
+// github.com/aasanchez/ocpp201types.
 package ocpp201j

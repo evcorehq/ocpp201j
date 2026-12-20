@@ -65,6 +65,15 @@ with the section names of Conventional Changelog. The project follows
   and `ChargingStationIdentity` with `NewChargingStationIdentity`, `Equal`
   and the error `ErrInvalidChargingStationIdentity` (section 3.1.1:
   identifierString without ":", at most 48 characters). ([#11])
+- Add signed messages (section 7): `Sign` wraps a `Call` in a signed
+  message with the Action `<Action>-Signed` and a Flattened JWS JSON
+  Serialization as its Payload, signed with ES256, RS256 or RS384
+  (`SignatureAlgorithm`, section 7.3) and with the optional `x5t#S256`
+  header (section 7.4). `ExtractSigned` returns the encapsulated Call and
+  its `Signature`, and `Signature.Verify` checks it; a bad signature wraps
+  `ErrInvalidSignature`. `Action.IsSigned` reports a signed Action. Only a
+  CALL can be signed, because the spec gives no format for a signed
+  CALLRESULT. ([#13])
 
 ### Tests
 
@@ -97,3 +106,4 @@ with the section names of Conventional Changelog. The project follows
 [#9]: https://github.com/evcorehq/ocpp201j/pull/9
 [#10]: https://github.com/evcorehq/ocpp201j/pull/10
 [#11]: https://github.com/evcorehq/ocpp201j/pull/11
+[#13]: https://github.com/evcorehq/ocpp201j/pull/13

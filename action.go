@@ -21,6 +21,10 @@ var _ fmt.Stringer = Action("")
 // [ErrorCodeNotImplemented] ("Requested Action is not known by receiver").
 // The application decides whether to send it. Use IsValid to find out.
 //
+// A signed message of section 7 has the Action with "-Signed" appended,
+// such as "BootNotification-Signed". IsValid reports false for it, and
+// IsSigned reports true: pass the Call to [ExtractSigned].
+//
 // Spec: OCPP 2.0.1 Part 4, sections 4.1.6 and 4.2.1, Table 5.
 type Action string
 
