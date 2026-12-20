@@ -5,29 +5,37 @@ import (
 
 	"github.com/aasanchez/ocpp201messages/authorize"
 	"github.com/aasanchez/ocpp201messages/bootnotification"
+	"github.com/aasanchez/ocpp201messages/certificatesigned"
 	"github.com/aasanchez/ocpp201messages/clearcache"
 	"github.com/aasanchez/ocpp201messages/clearvariablemonitoring"
 	"github.com/aasanchez/ocpp201messages/customerinformation"
 	"github.com/aasanchez/ocpp201messages/datatransfer"
+	"github.com/aasanchez/ocpp201messages/deletecertificate"
+	"github.com/aasanchez/ocpp201messages/get15118evcertificate"
 	"github.com/aasanchez/ocpp201messages/getbasereport"
+	"github.com/aasanchez/ocpp201messages/getcertificatestatus"
+	"github.com/aasanchez/ocpp201messages/getinstalledcertificateids"
 	"github.com/aasanchez/ocpp201messages/getlocallistversion"
 	"github.com/aasanchez/ocpp201messages/getlog"
 	"github.com/aasanchez/ocpp201messages/getmonitoringreport"
 	"github.com/aasanchez/ocpp201messages/getreport"
 	"github.com/aasanchez/ocpp201messages/getvariables"
 	"github.com/aasanchez/ocpp201messages/heartbeat"
+	"github.com/aasanchez/ocpp201messages/installcertificate"
 	"github.com/aasanchez/ocpp201messages/logstatusnotification"
 	"github.com/aasanchez/ocpp201messages/notifycustomerinformation"
 	"github.com/aasanchez/ocpp201messages/notifyevent"
 	"github.com/aasanchez/ocpp201messages/notifymonitoringreport"
 	"github.com/aasanchez/ocpp201messages/notifyreport"
 	"github.com/aasanchez/ocpp201messages/reset"
+	"github.com/aasanchez/ocpp201messages/securityeventnotification"
 	"github.com/aasanchez/ocpp201messages/sendlocallist"
 	"github.com/aasanchez/ocpp201messages/setmonitoringbase"
 	"github.com/aasanchez/ocpp201messages/setmonitoringlevel"
 	"github.com/aasanchez/ocpp201messages/setnetworkprofile"
 	"github.com/aasanchez/ocpp201messages/setvariablemonitoring"
 	"github.com/aasanchez/ocpp201messages/setvariables"
+	"github.com/aasanchez/ocpp201messages/signcertificate"
 	"github.com/aasanchez/ocpp201messages/statusnotification"
 )
 
@@ -516,5 +524,165 @@ func TestPayload_SetVariablesResponse(t *testing.T) {
 		t,
 		"SetVariablesResponse",
 		roundTripResponse[setvariables.Response],
+	)
+}
+
+func TestPayload_CertificateSignedRequest(t *testing.T) {
+	t.Parallel()
+
+	checkRoundTrip(
+		t,
+		"CertificateSignedRequest",
+		roundTripRequest[certificatesigned.Request],
+	)
+}
+
+func TestPayload_CertificateSignedResponse(t *testing.T) {
+	t.Parallel()
+
+	checkRoundTrip(
+		t,
+		"CertificateSignedResponse",
+		roundTripResponse[certificatesigned.Response],
+	)
+}
+
+func TestPayload_DeleteCertificateRequest(t *testing.T) {
+	t.Parallel()
+
+	checkRoundTrip(
+		t,
+		"DeleteCertificateRequest",
+		roundTripRequest[deletecertificate.Request],
+	)
+}
+
+func TestPayload_DeleteCertificateResponse(t *testing.T) {
+	t.Parallel()
+
+	checkRoundTrip(
+		t,
+		"DeleteCertificateResponse",
+		roundTripResponse[deletecertificate.Response],
+	)
+}
+
+func TestPayload_Get15118EVCertificateRequest(t *testing.T) {
+	t.Parallel()
+
+	checkRoundTrip(
+		t,
+		"Get15118EVCertificateRequest",
+		roundTripRequest[get15118evcertificate.Request],
+	)
+}
+
+func TestPayload_Get15118EVCertificateResponse(t *testing.T) {
+	t.Parallel()
+
+	checkRoundTrip(
+		t,
+		"Get15118EVCertificateResponse",
+		roundTripResponse[get15118evcertificate.Response],
+	)
+}
+
+func TestPayload_GetCertificateStatusRequest(t *testing.T) {
+	t.Parallel()
+
+	checkRoundTrip(
+		t,
+		"GetCertificateStatusRequest",
+		roundTripRequest[getcertificatestatus.Request],
+	)
+}
+
+func TestPayload_GetCertificateStatusResponse(t *testing.T) {
+	t.Parallel()
+
+	checkRoundTrip(
+		t,
+		"GetCertificateStatusResponse",
+		roundTripResponse[getcertificatestatus.Response],
+	)
+}
+
+func TestPayload_GetInstalledCertificateIdsRequest(t *testing.T) {
+	t.Parallel()
+
+	checkRoundTrip(
+		t,
+		"GetInstalledCertificateIdsRequest",
+		roundTripRequest[getinstalledcertificateids.Request],
+	)
+}
+
+func TestPayload_GetInstalledCertificateIdsResponse(t *testing.T) {
+	t.Parallel()
+
+	checkRoundTrip(
+		t,
+		"GetInstalledCertificateIdsResponse",
+		roundTripResponse[getinstalledcertificateids.Response],
+	)
+}
+
+func TestPayload_InstallCertificateRequest(t *testing.T) {
+	t.Parallel()
+
+	checkRoundTrip(
+		t,
+		"InstallCertificateRequest",
+		roundTripRequest[installcertificate.Request],
+	)
+}
+
+func TestPayload_InstallCertificateResponse(t *testing.T) {
+	t.Parallel()
+
+	checkRoundTrip(
+		t,
+		"InstallCertificateResponse",
+		roundTripResponse[installcertificate.Response],
+	)
+}
+
+func TestPayload_SecurityEventNotificationRequest(t *testing.T) {
+	t.Parallel()
+
+	checkRoundTrip(
+		t,
+		"SecurityEventNotificationRequest",
+		roundTripRequest[securityeventnotification.Request],
+	)
+}
+
+func TestPayload_SecurityEventNotificationResponse(t *testing.T) {
+	t.Parallel()
+
+	checkRoundTrip(
+		t,
+		"SecurityEventNotificationResponse",
+		roundTripResponse[securityeventnotification.Response],
+	)
+}
+
+func TestPayload_SignCertificateRequest(t *testing.T) {
+	t.Parallel()
+
+	checkRoundTrip(
+		t,
+		"SignCertificateRequest",
+		roundTripRequest[signcertificate.Request],
+	)
+}
+
+func TestPayload_SignCertificateResponse(t *testing.T) {
+	t.Parallel()
+
+	checkRoundTrip(
+		t,
+		"SignCertificateResponse",
+		roundTripResponse[signcertificate.Response],
 	)
 }

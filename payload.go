@@ -5,29 +5,37 @@ import (
 
 	"github.com/aasanchez/ocpp201messages/authorize"
 	"github.com/aasanchez/ocpp201messages/bootnotification"
+	"github.com/aasanchez/ocpp201messages/certificatesigned"
 	"github.com/aasanchez/ocpp201messages/clearcache"
 	"github.com/aasanchez/ocpp201messages/clearvariablemonitoring"
 	"github.com/aasanchez/ocpp201messages/customerinformation"
 	"github.com/aasanchez/ocpp201messages/datatransfer"
+	"github.com/aasanchez/ocpp201messages/deletecertificate"
+	"github.com/aasanchez/ocpp201messages/get15118evcertificate"
 	"github.com/aasanchez/ocpp201messages/getbasereport"
+	"github.com/aasanchez/ocpp201messages/getcertificatestatus"
+	"github.com/aasanchez/ocpp201messages/getinstalledcertificateids"
 	"github.com/aasanchez/ocpp201messages/getlocallistversion"
 	"github.com/aasanchez/ocpp201messages/getlog"
 	"github.com/aasanchez/ocpp201messages/getmonitoringreport"
 	"github.com/aasanchez/ocpp201messages/getreport"
 	"github.com/aasanchez/ocpp201messages/getvariables"
 	"github.com/aasanchez/ocpp201messages/heartbeat"
+	"github.com/aasanchez/ocpp201messages/installcertificate"
 	"github.com/aasanchez/ocpp201messages/logstatusnotification"
 	"github.com/aasanchez/ocpp201messages/notifycustomerinformation"
 	"github.com/aasanchez/ocpp201messages/notifyevent"
 	"github.com/aasanchez/ocpp201messages/notifymonitoringreport"
 	"github.com/aasanchez/ocpp201messages/notifyreport"
 	"github.com/aasanchez/ocpp201messages/reset"
+	"github.com/aasanchez/ocpp201messages/securityeventnotification"
 	"github.com/aasanchez/ocpp201messages/sendlocallist"
 	"github.com/aasanchez/ocpp201messages/setmonitoringbase"
 	"github.com/aasanchez/ocpp201messages/setmonitoringlevel"
 	"github.com/aasanchez/ocpp201messages/setnetworkprofile"
 	"github.com/aasanchez/ocpp201messages/setvariablemonitoring"
 	"github.com/aasanchez/ocpp201messages/setvariables"
+	"github.com/aasanchez/ocpp201messages/signcertificate"
 	"github.com/aasanchez/ocpp201messages/statusnotification"
 )
 
@@ -38,29 +46,37 @@ import (
 type RequestPayload interface {
 	authorize.Request |
 		bootnotification.Request |
+		certificatesigned.Request |
 		clearcache.Request |
 		clearvariablemonitoring.Request |
 		customerinformation.Request |
 		datatransfer.Request |
+		deletecertificate.Request |
+		get15118evcertificate.Request |
 		getbasereport.Request |
+		getcertificatestatus.Request |
+		getinstalledcertificateids.Request |
 		getlocallistversion.Request |
 		getlog.Request |
 		getmonitoringreport.Request |
 		getreport.Request |
 		getvariables.Request |
 		heartbeat.Request |
+		installcertificate.Request |
 		logstatusnotification.Request |
 		notifycustomerinformation.Request |
 		notifyevent.Request |
 		notifymonitoringreport.Request |
 		notifyreport.Request |
 		reset.Request |
+		securityeventnotification.Request |
 		sendlocallist.Request |
 		setmonitoringbase.Request |
 		setmonitoringlevel.Request |
 		setnetworkprofile.Request |
 		setvariablemonitoring.Request |
 		setvariables.Request |
+		signcertificate.Request |
 		statusnotification.Request
 }
 
@@ -71,29 +87,37 @@ type RequestPayload interface {
 type ResponsePayload interface {
 	authorize.Response |
 		bootnotification.Response |
+		certificatesigned.Response |
 		clearcache.Response |
 		clearvariablemonitoring.Response |
 		customerinformation.Response |
 		datatransfer.Response |
+		deletecertificate.Response |
+		get15118evcertificate.Response |
 		getbasereport.Response |
+		getcertificatestatus.Response |
+		getinstalledcertificateids.Response |
 		getlocallistversion.Response |
 		getlog.Response |
 		getmonitoringreport.Response |
 		getreport.Response |
 		getvariables.Response |
 		heartbeat.Response |
+		installcertificate.Response |
 		logstatusnotification.Response |
 		notifycustomerinformation.Response |
 		notifyevent.Response |
 		notifymonitoringreport.Response |
 		notifyreport.Response |
 		reset.Response |
+		securityeventnotification.Response |
 		sendlocallist.Response |
 		setmonitoringbase.Response |
 		setmonitoringlevel.Response |
 		setnetworkprofile.Response |
 		setvariablemonitoring.Response |
 		setvariables.Response |
+		signcertificate.Response |
 		statusnotification.Response
 }
 
@@ -111,29 +135,37 @@ func decodeTarget(target any, payload json.RawMessage) error {
 	for _, decode := range []decoderFunc{
 		decodeAuthorize,
 		decodeBootNotification,
+		decodeCertificateSigned,
 		decodeClearCache,
 		decodeClearVariableMonitoring,
 		decodeCustomerInformation,
 		decodeDataTransfer,
+		decodeDeleteCertificate,
+		decodeGet15118EVCertificate,
 		decodeGetBaseReport,
+		decodeGetCertificateStatus,
+		decodeGetInstalledCertificateIds,
 		decodeGetLocalListVersion,
 		decodeGetLog,
 		decodeGetMonitoringReport,
 		decodeGetReport,
 		decodeGetVariables,
 		decodeHeartbeat,
+		decodeInstallCertificate,
 		decodeLogStatusNotification,
 		decodeNotifyCustomerInformation,
 		decodeNotifyEvent,
 		decodeNotifyMonitoringReport,
 		decodeNotifyReport,
 		decodeReset,
+		decodeSecurityEventNotification,
 		decodeSendLocalList,
 		decodeSetMonitoringBase,
 		decodeSetMonitoringLevel,
 		decodeSetNetworkProfile,
 		decodeSetVariableMonitoring,
 		decodeSetVariables,
+		decodeSignCertificate,
 		decodeStatusNotification,
 	} {
 		if handled, err := decode(target, payload); handled {
@@ -149,29 +181,37 @@ func encodeValue(value any) (json.RawMessage, error) {
 	for _, encode := range []encoderFunc{
 		encodeAuthorize,
 		encodeBootNotification,
+		encodeCertificateSigned,
 		encodeClearCache,
 		encodeClearVariableMonitoring,
 		encodeCustomerInformation,
 		encodeDataTransfer,
+		encodeDeleteCertificate,
+		encodeGet15118EVCertificate,
 		encodeGetBaseReport,
+		encodeGetCertificateStatus,
+		encodeGetInstalledCertificateIds,
 		encodeGetLocalListVersion,
 		encodeGetLog,
 		encodeGetMonitoringReport,
 		encodeGetReport,
 		encodeGetVariables,
 		encodeHeartbeat,
+		encodeInstallCertificate,
 		encodeLogStatusNotification,
 		encodeNotifyCustomerInformation,
 		encodeNotifyEvent,
 		encodeNotifyMonitoringReport,
 		encodeNotifyReport,
 		encodeReset,
+		encodeSecurityEventNotification,
 		encodeSendLocalList,
 		encodeSetMonitoringBase,
 		encodeSetMonitoringLevel,
 		encodeSetNetworkProfile,
 		encodeSetVariableMonitoring,
 		encodeSetVariables,
+		encodeSignCertificate,
 		encodeStatusNotification,
 	} {
 		if data, handled, err := encode(value); handled {
