@@ -1,0 +1,4 @@
+github.com/aasanchez/ocpp201messages v1.0.0 h1:MZU40m0sanQQW7DGcNgcJpNmAm28eEo2n/HStJ8FP0k=
+github.com/aasanchez/ocpp201messages v1.0.0/go.mod h1:whRSZUDgrs+aD5KYZKFvRwUiJSFWsBeN3YMGlfo0b9I=
+github.com/aasanchez/ocpp201types v1.1.0 h1:UceQOU4YOXOULE6oJKhwNtZVztz6ymRxv3fT6YBCUfI=
+github.com/aasanchez/ocpp201types v1.1.0/go.mod h1:1hyDa0HExZpafatyQQYupVGksvXTg0Yc4mnDPOesBFc=

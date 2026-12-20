@@ -107,6 +107,36 @@ data, err := json.Marshal(callError)
 // [4,"162376037","NotSupported","SetDisplayMessageRequest not supported",{}]
 ```
 
+### Decode and encode a Payload
+
+```go
+call := message.(ocpp201j.Call)
+if call.Action() == ocpp201j.ActionBootNotification {
+    request, err := ocpp201j.DecodeRequest[bootnotification.Request](
+        call.Payload(),
+    )
+    if err != nil {
+        // Each fault is a *ocpp201j.PayloadError with the field, the
+        // ErrorCode of Table 8 to answer with, the rule and its section.
+        return err
+    }
+
+    fmt.Println(request.Reason()) // PowerUp
+}
+
+payload, err := ocpp201j.EncodeResponse(response) // a bootnotification.Response
+if err != nil {
+    return err
+}
+
+result, err := ocpp201j.NewCallResult(call.MessageId(), payload)
+```
+
+`DecodeRequest` and `EncodeRequest` take the Request of an Action, and
+`DecodeResponse` and `EncodeResponse` its Response, as the packages of
+[`ocpp201messages`](https://github.com/aasanchez/ocpp201messages) define
+them. The compiler rejects any other type.
+
 ### Error handling
 
 Every rule that a message breaks is a `*ocpp201j.ValidationError` with the
@@ -155,6 +185,9 @@ lists every function, type and error, with runnable examples.
 | 4.2.2 CALLRESULT: 3 elements (Table 6) | Checked by `Parse` and `NewCallResult` |
 | 4.2.3 CALLERROR: 5 elements, ErrorCode of Table 8, errorDescription string[255], errorDetails a JSON object (Table 7) | Checked by `Parse` and `NewCallError` |
 | 4.3 Table 8, MessageTypeNotSupported deprecated (errata 2026-09, item 4.2) | `ErrorCode`, `ErrorCodeMessageTypeNotSupported` marked Deprecated |
+| 4.1.5 Optional field left out, never null, {} or [] | Checked by `DecodeRequest` and `DecodeResponse` (TypeConstraintViolation); the encoders leave it out |
+| 9 additionalProperties false; customData allows any other property | Checked by `DecodeRequest` and `DecodeResponse` (ProtocolError) |
+| Part 3 JSON schemas: required fields, JSON types, cardinality | Checked by `DecodeRequest` and `DecodeResponse` |
 | 7 Signed messages | Not implemented: optional |
 
 ## Development
@@ -204,8 +237,16 @@ Release.
 .
 ├── *.go               # The package: Parse, Call, CallResult, CallError,
 │                      # MessageType, MessageId, Action, ErrorCode, errors
+├── codec*.go          # DecodeRequest, DecodeResponse, EncodeRequest,
+│                      # EncodeResponse
+├── decode.go          # Reads JSON fields, maps faults to Table 8
+├── encode.go          # Writes JSON fields
+├── payload*.go        # One file per message
+├── classes_*.go       # The classes of Part 2, by message group
 ├── example_*_test.go  # Runnable examples shown on pkg.go.dev
 ├── tests/             # Public API tests (black-box)
+├── tests/testdata/    # A payload with every field, and one with the
+│                      # required fields only, for each message
 └── scripts/           # Release and CI helper scripts
 ```
 

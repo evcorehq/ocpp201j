@@ -30,6 +30,28 @@
 // and its errorDetails is always a JSON object: {} when there are no
 // details (Table 7).
 //
+// # Payloads
+//
+// [DecodeRequest] reads the Payload of a Call into the Request of its
+// Action, and [DecodeResponse] reads the Payload of a CallResult into the
+// Response of the Action of the Call it answers. The types are those of
+// github.com/aasanchez/ocpp201messages. [EncodeRequest] and
+// [EncodeResponse] write such a message as JSON, for [NewCall] and
+// [NewCallResult]. The application chooses the type from the Action:
+//
+//	request, err := ocpp201j.DecodeRequest[bootnotification.Request](
+//		call.Payload(),
+//	)
+//
+// Decoding checks the JSON form of the Payload against the JSON schemas of
+// Part 3: every required field is present, no field is undefined (section
+// 9; customData may hold any other property), no optional field is null,
+// {} or [] (section 4.1.5), each field has the JSON type of its field type
+// and each list has the number of items of its cardinality. It then builds
+// the message with the constructors of ocpp201types and ocpp201messages,
+// which check the rules of Part 2. Each fault is a [*PayloadError] that
+// names the ErrorCode of Table 8 to answer with.
+//
 // # Errors
 //
 // Every rule that a message breaks is reported as a [*ValidationError] with

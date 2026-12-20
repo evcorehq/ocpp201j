@@ -34,8 +34,9 @@ const specName = "OCPP 2.0.1 Part 4 section "
 
 // ValidationError describes one part of a message that breaks a rule of
 // OCPP 2.0.1 Part 4. Every function in this package returns its validation
-// failures as *ValidationError values, except [DecodePayload] and
-// [EncodePayload], which return a [*PayloadError] for each field of a
+// failures as *ValidationError values, except the payload codec
+// ([DecodeRequest], [DecodeResponse], [EncodeRequest] and
+// [EncodeResponse]), which returns a [*PayloadError] for each field of a
 // Payload.
 //
 // A *ValidationError wraps [ErrInvalidMessage] or

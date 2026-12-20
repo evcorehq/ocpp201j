@@ -22,6 +22,17 @@ with the section names of Conventional Changelog. The project follows
   `ErrUnsupportedMessageType`, so the application ignores the message
   (errata 2026-09, item 4.1). `ErrorCodeMessageTypeNotSupported` is
   deprecated (errata 2026-09, item 4.2). ([#2])
+- Add the payload codec: `DecodeRequest`, `DecodeResponse`,
+  `EncodeRequest` and `EncodeResponse`, with the constraints
+  `RequestPayload` and `ResponsePayload`, and `PayloadError`, which names
+  the ErrorCode of Table 8 for each fault. Decoding checks the JSON schemas
+  of Part 3 (required fields, JSON types and cardinality), rejects a field
+  that the schema does not define outside customData (section 9) and an
+  optional field that is null, {} or [] (section 4.1.5), then builds the
+  message with the constructors of ocpp201messages. This change covers the
+  core messages: Authorize, BootNotification, ClearCache, DataTransfer,
+  GetLocalListVersion, Heartbeat, SendLocalList and StatusNotification.
+  ([#3])
 
 ### Build System
 
@@ -32,3 +43,4 @@ with the section names of Conventional Changelog. The project follows
 [Unreleased]: https://github.com/evcorehq/ocpp201j/commits/main
 [#1]: https://github.com/evcorehq/ocpp201j/pull/1
 [#2]: https://github.com/evcorehq/ocpp201j/pull/2
+[#3]: https://github.com/evcorehq/ocpp201j/pull/3

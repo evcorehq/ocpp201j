@@ -34,8 +34,8 @@ type Call struct {
 //
 // Section 4.1.5 calls the empty object {} good practice for a message
 // without a payload: "Null usually represents something undefined, which
-// is not the same as empty, and also {} is shorter." [EncodePayload] always
-// writes {}.
+// is not the same as empty, and also {} is shorter." [EncodeRequest] and
+// [EncodeResponse] always write {}.
 //
 // NewCall accepts any Action, also one that is not one of the 64 messages of
 // OCPP 2.0.1: see [Action.IsValid].
