@@ -5,9 +5,12 @@ import (
 
 	"github.com/aasanchez/ocpp201messages/authorize"
 	"github.com/aasanchez/ocpp201messages/bootnotification"
+	"github.com/aasanchez/ocpp201messages/cancelreservation"
 	"github.com/aasanchez/ocpp201messages/certificatesigned"
+	"github.com/aasanchez/ocpp201messages/changeavailability"
 	"github.com/aasanchez/ocpp201messages/clearcache"
 	"github.com/aasanchez/ocpp201messages/clearvariablemonitoring"
+	"github.com/aasanchez/ocpp201messages/costupdated"
 	"github.com/aasanchez/ocpp201messages/customerinformation"
 	"github.com/aasanchez/ocpp201messages/datatransfer"
 	"github.com/aasanchez/ocpp201messages/deletecertificate"
@@ -19,14 +22,20 @@ import (
 	"github.com/aasanchez/ocpp201messages/getlog"
 	"github.com/aasanchez/ocpp201messages/getmonitoringreport"
 	"github.com/aasanchez/ocpp201messages/getreport"
+	"github.com/aasanchez/ocpp201messages/gettransactionstatus"
 	"github.com/aasanchez/ocpp201messages/getvariables"
 	"github.com/aasanchez/ocpp201messages/heartbeat"
 	"github.com/aasanchez/ocpp201messages/installcertificate"
 	"github.com/aasanchez/ocpp201messages/logstatusnotification"
+	"github.com/aasanchez/ocpp201messages/metervalues"
 	"github.com/aasanchez/ocpp201messages/notifycustomerinformation"
 	"github.com/aasanchez/ocpp201messages/notifyevent"
 	"github.com/aasanchez/ocpp201messages/notifymonitoringreport"
 	"github.com/aasanchez/ocpp201messages/notifyreport"
+	"github.com/aasanchez/ocpp201messages/requeststarttransaction"
+	"github.com/aasanchez/ocpp201messages/requeststoptransaction"
+	"github.com/aasanchez/ocpp201messages/reservationstatusupdate"
+	"github.com/aasanchez/ocpp201messages/reservenow"
 	"github.com/aasanchez/ocpp201messages/reset"
 	"github.com/aasanchez/ocpp201messages/securityeventnotification"
 	"github.com/aasanchez/ocpp201messages/sendlocallist"
@@ -37,6 +46,9 @@ import (
 	"github.com/aasanchez/ocpp201messages/setvariables"
 	"github.com/aasanchez/ocpp201messages/signcertificate"
 	"github.com/aasanchez/ocpp201messages/statusnotification"
+	"github.com/aasanchez/ocpp201messages/transactionevent"
+	"github.com/aasanchez/ocpp201messages/triggermessage"
+	"github.com/aasanchez/ocpp201messages/unlockconnector"
 )
 
 // RequestPayload is the set of OCPP 2.0.1 requests that [DecodeRequest]
@@ -46,9 +58,12 @@ import (
 type RequestPayload interface {
 	authorize.Request |
 		bootnotification.Request |
+		cancelreservation.Request |
 		certificatesigned.Request |
+		changeavailability.Request |
 		clearcache.Request |
 		clearvariablemonitoring.Request |
+		costupdated.Request |
 		customerinformation.Request |
 		datatransfer.Request |
 		deletecertificate.Request |
@@ -60,14 +75,20 @@ type RequestPayload interface {
 		getlog.Request |
 		getmonitoringreport.Request |
 		getreport.Request |
+		gettransactionstatus.Request |
 		getvariables.Request |
 		heartbeat.Request |
 		installcertificate.Request |
 		logstatusnotification.Request |
+		metervalues.Request |
 		notifycustomerinformation.Request |
 		notifyevent.Request |
 		notifymonitoringreport.Request |
 		notifyreport.Request |
+		requeststarttransaction.Request |
+		requeststoptransaction.Request |
+		reservationstatusupdate.Request |
+		reservenow.Request |
 		reset.Request |
 		securityeventnotification.Request |
 		sendlocallist.Request |
@@ -77,7 +98,10 @@ type RequestPayload interface {
 		setvariablemonitoring.Request |
 		setvariables.Request |
 		signcertificate.Request |
-		statusnotification.Request
+		statusnotification.Request |
+		transactionevent.Request |
+		triggermessage.Request |
+		unlockconnector.Request
 }
 
 // ResponsePayload is the set of OCPP 2.0.1 responses that [DecodeResponse]
@@ -87,9 +111,12 @@ type RequestPayload interface {
 type ResponsePayload interface {
 	authorize.Response |
 		bootnotification.Response |
+		cancelreservation.Response |
 		certificatesigned.Response |
+		changeavailability.Response |
 		clearcache.Response |
 		clearvariablemonitoring.Response |
+		costupdated.Response |
 		customerinformation.Response |
 		datatransfer.Response |
 		deletecertificate.Response |
@@ -101,14 +128,20 @@ type ResponsePayload interface {
 		getlog.Response |
 		getmonitoringreport.Response |
 		getreport.Response |
+		gettransactionstatus.Response |
 		getvariables.Response |
 		heartbeat.Response |
 		installcertificate.Response |
 		logstatusnotification.Response |
+		metervalues.Response |
 		notifycustomerinformation.Response |
 		notifyevent.Response |
 		notifymonitoringreport.Response |
 		notifyreport.Response |
+		requeststarttransaction.Response |
+		requeststoptransaction.Response |
+		reservationstatusupdate.Response |
+		reservenow.Response |
 		reset.Response |
 		securityeventnotification.Response |
 		sendlocallist.Response |
@@ -118,7 +151,10 @@ type ResponsePayload interface {
 		setvariablemonitoring.Response |
 		setvariables.Response |
 		signcertificate.Response |
-		statusnotification.Response
+		statusnotification.Response |
+		transactionevent.Response |
+		triggermessage.Response |
+		unlockconnector.Response
 }
 
 // decoderFunc decodes payload into target if target points to one of the
@@ -135,9 +171,12 @@ func decodeTarget(target any, payload json.RawMessage) error {
 	for _, decode := range []decoderFunc{
 		decodeAuthorize,
 		decodeBootNotification,
+		decodeCancelReservation,
 		decodeCertificateSigned,
+		decodeChangeAvailability,
 		decodeClearCache,
 		decodeClearVariableMonitoring,
+		decodeCostUpdated,
 		decodeCustomerInformation,
 		decodeDataTransfer,
 		decodeDeleteCertificate,
@@ -149,14 +188,20 @@ func decodeTarget(target any, payload json.RawMessage) error {
 		decodeGetLog,
 		decodeGetMonitoringReport,
 		decodeGetReport,
+		decodeGetTransactionStatus,
 		decodeGetVariables,
 		decodeHeartbeat,
 		decodeInstallCertificate,
 		decodeLogStatusNotification,
+		decodeMeterValues,
 		decodeNotifyCustomerInformation,
 		decodeNotifyEvent,
 		decodeNotifyMonitoringReport,
 		decodeNotifyReport,
+		decodeRequestStartTransaction,
+		decodeRequestStopTransaction,
+		decodeReservationStatusUpdate,
+		decodeReserveNow,
 		decodeReset,
 		decodeSecurityEventNotification,
 		decodeSendLocalList,
@@ -167,6 +212,9 @@ func decodeTarget(target any, payload json.RawMessage) error {
 		decodeSetVariables,
 		decodeSignCertificate,
 		decodeStatusNotification,
+		decodeTransactionEvent,
+		decodeTriggerMessage,
+		decodeUnlockConnector,
 	} {
 		if handled, err := decode(target, payload); handled {
 			return err
@@ -181,9 +229,12 @@ func encodeValue(value any) (json.RawMessage, error) {
 	for _, encode := range []encoderFunc{
 		encodeAuthorize,
 		encodeBootNotification,
+		encodeCancelReservation,
 		encodeCertificateSigned,
+		encodeChangeAvailability,
 		encodeClearCache,
 		encodeClearVariableMonitoring,
+		encodeCostUpdated,
 		encodeCustomerInformation,
 		encodeDataTransfer,
 		encodeDeleteCertificate,
@@ -195,14 +246,20 @@ func encodeValue(value any) (json.RawMessage, error) {
 		encodeGetLog,
 		encodeGetMonitoringReport,
 		encodeGetReport,
+		encodeGetTransactionStatus,
 		encodeGetVariables,
 		encodeHeartbeat,
 		encodeInstallCertificate,
 		encodeLogStatusNotification,
+		encodeMeterValues,
 		encodeNotifyCustomerInformation,
 		encodeNotifyEvent,
 		encodeNotifyMonitoringReport,
 		encodeNotifyReport,
+		encodeRequestStartTransaction,
+		encodeRequestStopTransaction,
+		encodeReservationStatusUpdate,
+		encodeReserveNow,
 		encodeReset,
 		encodeSecurityEventNotification,
 		encodeSendLocalList,
@@ -213,6 +270,9 @@ func encodeValue(value any) (json.RawMessage, error) {
 		encodeSetVariables,
 		encodeSignCertificate,
 		encodeStatusNotification,
+		encodeTransactionEvent,
+		encodeTriggerMessage,
+		encodeUnlockConnector,
 	} {
 		if data, handled, err := encode(value); handled {
 			return data, err
