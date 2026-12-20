@@ -245,8 +245,9 @@ Release.
 ├── classes_*.go       # The classes of Part 2, by message group
 ├── example_*_test.go  # Runnable examples shown on pkg.go.dev
 ├── tests/             # Public API tests (black-box)
-├── tests/testdata/    # A payload with every field, and one with the
-│                      # required fields only, for each message
+├── tests/testdata/    # The 128 JSON schemas of Part 3, and a payload
+│                      # with every field and one with the required
+│                      # fields only, for each message
 └── scripts/           # Release and CI helper scripts
 ```
 
