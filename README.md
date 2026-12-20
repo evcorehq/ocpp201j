@@ -137,6 +137,37 @@ result, err := ocpp201j.NewCallResult(call.MessageId(), payload)
 [`ocpp201messages`](https://github.com/aasanchez/ocpp201messages) define
 them. The compiler rejects any other type.
 
+### Sign and verify a message
+
+```go
+// key is a crypto.Signer: a P-256 ECDSA key for ES256, or an RSA key of
+// 2048 bits or more for RS256 and RS384 (section 7.3). certificate holds
+// its public key and gives the "x5t#S256" header (section 7.4); nil
+// leaves it out.
+signed, err := ocpp201j.Sign(call, ocpp201j.SignatureAlgorithmES256, key, certificate)
+if err != nil {
+    return err
+}
+// [2,"19223201","BootNotification-Signed",{"protected":"...","payload":"...","signature":"..."}]
+
+// On receipt: call.Action().IsSigned() tells a signed CALL apart.
+normal, signature, err := ocpp201j.ExtractSigned(call)
+if err != nil {
+    return err
+}
+// Section 7.2: checking the signature is optional.
+if err := signature.Verify(publicKey); err != nil {
+    // errors.Is(err, ocpp201j.ErrInvalidSignature)
+}
+```
+
+Section 7 leaves three points open. The signed message keeps the 4 elements
+of section 4.2.1 (no `{<Extension>}` element). Only a `CALL` can be signed,
+because a `CALLRESULT` or `CALLERROR` has no Action to append "-Signed" to.
+The header field keeps the spelling `OCPPMessageTypedId` of section 7.1:
+`Sign` writes the Message Type Number, and `ExtractSigned` accepts the
+Message Type Number or the MessageId. The package doc lists the details.
+
 ### Connect a Charging Station
 
 The connection URL ends with the Charging Station identity, percent-encoded
@@ -212,7 +243,7 @@ lists every function, type and error, with runnable examples.
 | 3.1.1 Charging Station identity: identifierString, no ":", at most 48 characters | Checked by `NewChargingStationIdentity`; `Equal` ignores case |
 | 3.1.2 WebSocket subprotocol ocpp2.0.1 (Table 1) | `WebSocketSubprotocol` |
 | 8 Configuration variables of OCPPCommCtrlr | `ComponentOCPPCommCtrlr` and the `Key` constants; values not checked |
-| 7 Signed messages | Not implemented: optional |
+| 7 Signed messages: `<Action>-Signed`, Flattened JWS, ES256/RS256/RS384, x5t#S256 | `Sign`, `ExtractSigned`, `Signature.Verify` (CALL only: the spec gives no format for a signed CALLRESULT) |
 
 ## Development
 
@@ -261,7 +292,8 @@ Release.
 .
 ├── *.go               # The package: Parse, Call, CallResult, CallError,
 │                      # MessageType, MessageId, Action, ErrorCode, errors,
-│                      # ChargingStationIdentity, spec constants
+│                      # ChargingStationIdentity, spec constants,
+│                      # signed messages (Sign, ExtractSigned, Signature)
 ├── codec*.go          # DecodeRequest, DecodeResponse, EncodeRequest,
 │                      # EncodeResponse
 ├── decode.go          # Reads JSON fields, maps faults to Table 8

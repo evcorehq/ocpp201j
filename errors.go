@@ -39,8 +39,9 @@ const specName = "OCPP 2.0.1 Part 4 section "
 // [EncodeResponse]), which returns a [*PayloadError] for each field of a
 // Payload.
 //
-// A *ValidationError wraps [ErrInvalidMessage], [ErrUnsupportedMessageType]
-// or [ErrInvalidChargingStationIdentity], so [errors.Is] still works. Use
+// A *ValidationError wraps [ErrInvalidMessage], [ErrUnsupportedMessageType],
+// [ErrInvalidChargingStationIdentity] or [ErrInvalidSignature], so
+// [errors.Is] still works. Use
 // [errors.AsType] (or [errors.As]) to read the element, the rejected value,
 // the rule and the spec section:
 //
@@ -58,7 +59,10 @@ type ValidationError struct {
 	// gives it: "MessageTypeId", "MessageId", "Action", "Payload",
 	// "ErrorCode", "ErrorDescription" or "ErrorDetails". It is "message"
 	// for a rule about the whole message, such as the number of elements,
-	// and "ChargingStationIdentity" for [NewChargingStationIdentity].
+	// and "ChargingStationIdentity" for [NewChargingStationIdentity]. For
+	// a signed message of section 7 it is "SignedPayload", a member such as
+	// "SignedPayload.protected", or a Header Parameter: "alg" or
+	// "x5t#S256".
 	Field string
 	// Value is the rejected value as text, exactly as received and with no
 	// length limit: the JSON text of the element for [Parse], the Go value
@@ -75,8 +79,8 @@ type ValidationError struct {
 	// Section is the section of OCPP 2.0.1 Part 4 that states the rule, for
 	// example "4.1.4".
 	Section string
-	// Err is [ErrInvalidMessage], [ErrUnsupportedMessageType] or
-	// [ErrInvalidChargingStationIdentity].
+	// Err is [ErrInvalidMessage], [ErrUnsupportedMessageType],
+	// [ErrInvalidChargingStationIdentity] or [ErrInvalidSignature].
 	Err error
 }
 
