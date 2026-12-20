@@ -58,6 +58,13 @@ with the section names of Conventional Changelog. The project follows
   ClearDisplayMessage, FirmwareStatusNotification, GetDisplayMessages,
   NotifyDisplayMessages, PublishFirmware, PublishFirmwareStatusNotification,
   SetDisplayMessage, UnpublishFirmware and UpdateFirmware. ([#8])
+- Add the names and the identity of a connection: `WebSocketSubprotocol`
+  ("ocpp2.0.1", section 3.1.2), `ComponentOCPPCommCtrlr` and the variables
+  `KeyRetryBackOffRepeatTimes`, `KeyRetryBackOffRandomRange`,
+  `KeyRetryBackOffWaitMinimum` and `KeyWebSocketPingInterval` (section 8),
+  and `ChargingStationIdentity` with `NewChargingStationIdentity`, `Equal`
+  and the error `ErrInvalidChargingStationIdentity` (section 3.1.1:
+  identifierString without ":", at most 48 characters). ([#11])
 
 ### Tests
 
@@ -89,3 +96,4 @@ with the section names of Conventional Changelog. The project follows
 [#8]: https://github.com/evcorehq/ocpp201j/pull/8
 [#9]: https://github.com/evcorehq/ocpp201j/pull/9
 [#10]: https://github.com/evcorehq/ocpp201j/pull/10
+[#11]: https://github.com/evcorehq/ocpp201j/pull/11

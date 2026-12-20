@@ -52,6 +52,18 @@
 // which check the rules of Part 2. Each fault is a [*PayloadError] that
 // names the ErrorCode of Table 8 to answer with.
 //
+// # Connections
+//
+// The package does not open connections, but it names what Part 4 gives
+// the application to open one: [WebSocketSubprotocol], the value of the
+// Sec-WebSocket-Protocol header (section 3.1.2), and
+// [ChargingStationIdentity], the identity at the end of the connection URL
+// (section 3.1.1). [NewChargingStationIdentity] checks it, and
+// [ChargingStationIdentity.Equal] compares two identities without regard to
+// case. [ComponentOCPPCommCtrlr] and the Key constants, such as
+// [KeyWebSocketPingInterval], name the configuration variables of section
+// 8.
+//
 // # Errors
 //
 // Every rule that a message breaks is reported as a [*ValidationError] with

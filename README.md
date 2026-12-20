@@ -137,11 +137,32 @@ result, err := ocpp201j.NewCallResult(call.MessageId(), payload)
 [`ocpp201messages`](https://github.com/aasanchez/ocpp201messages) define
 them. The compiler rejects any other type.
 
+### Connect a Charging Station
+
+The connection URL ends with the Charging Station identity, percent-encoded
+(section 3.1.1). Decode it and build a `ChargingStationIdentity`, which
+checks the identifierString character set, the ban on ":" and the maximum of
+48 characters. `Equal` ignores case, because identifierString is
+case-insensitive. Accept the subprotocol `WebSocketSubprotocol`
+(section 3.1.2):
+
+```go
+segment, err := url.PathUnescape(path.Base(request.URL.EscapedPath()))
+identity, err := ocpp201j.NewChargingStationIdentity(segment)
+// errors.Is(err, ocpp201j.ErrInvalidChargingStationIdentity)
+
+// Sec-WebSocket-Protocol: ocpp2.0.1
+protocol := ocpp201j.WebSocketSubprotocol
+```
+
+`ComponentOCPPCommCtrlr` and the `Key` constants name the variables of
+section 8, such as `KeyWebSocketPingInterval`.
+
 ### Error handling
 
 Every rule that a message breaks is a `*ocpp201j.ValidationError` with the
 element (`Field`), the exact spec text (`Rule`) and the Part 4 section
-(`Section`). It wraps one of two sentinel errors:
+(`Section`). `Parse` and the constructors wrap one of two sentinel errors:
 
 ```go
 _, err := ocpp201j.Parse(data)
@@ -188,6 +209,9 @@ lists every function, type and error, with runnable examples.
 | 4.1.5 Optional field left out, never null, {} or [] | Checked by `DecodeRequest` and `DecodeResponse` (TypeConstraintViolation); the encoders leave it out |
 | 9 additionalProperties false; customData allows any other property | Checked by `DecodeRequest` and `DecodeResponse` (ProtocolError) |
 | Part 3 JSON schemas: required fields, JSON types, cardinality | Checked by `DecodeRequest` and `DecodeResponse` |
+| 3.1.1 Charging Station identity: identifierString, no ":", at most 48 characters | Checked by `NewChargingStationIdentity`; `Equal` ignores case |
+| 3.1.2 WebSocket subprotocol ocpp2.0.1 (Table 1) | `WebSocketSubprotocol` |
+| 8 Configuration variables of OCPPCommCtrlr | `ComponentOCPPCommCtrlr` and the `Key` constants; values not checked |
 | 7 Signed messages | Not implemented: optional |
 
 ## Development
@@ -236,7 +260,8 @@ Release.
 ```text
 .
 ├── *.go               # The package: Parse, Call, CallResult, CallError,
-│                      # MessageType, MessageId, Action, ErrorCode, errors
+│                      # MessageType, MessageId, Action, ErrorCode, errors,
+│                      # ChargingStationIdentity, spec constants
 ├── codec*.go          # DecodeRequest, DecodeResponse, EncodeRequest,
 │                      # EncodeResponse
 ├── decode.go          # Reads JSON fields, maps faults to Table 8
@@ -248,6 +273,9 @@ Release.
 ├── tests/testdata/    # The 128 JSON schemas of Part 3, and a payload
 │                      # with every field and one with the required
 │                      # fields only, for each message
+├── tests_fuzz/        # Fuzzers (build tag fuzz)
+├── tests_race/        # Race tests (build tag race)
+├── tests_benchmark/   # Benchmarks (build tag bench)
 └── scripts/           # Release and CI helper scripts
 ```
 
