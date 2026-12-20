@@ -8,6 +8,17 @@ with the section names of Conventional Changelog. The project follows
 
 ## [Unreleased]
 
+## [1.0.0] - 2026-12-20
+
+The first stable release. It holds the RPC framework of OCPP 2.0.1
+Edition 4, Part 4, with the errata sheet 2026-09, and the JSON form of the
+Payload of all 128 messages of Part 2, built on `ocpp201messages` v1.0.0
+and `ocpp201types` v1.1.0. Tests check every payload codec against the
+official JSON schemas of Part 3, and fuzz, race and benchmark suites cover
+the parser and the codec. Signed messages (Part 4, section 7) sign and
+verify a CALL with ES256, RS256 or RS384, using only the Go standard
+library.
+
 ### Features
 
 - Add the RPC framework of Part 4, section 4: `Parse`, `Call`,
@@ -94,7 +105,8 @@ with the section names of Conventional Changelog. The project follows
   configuration, CI, Weekly, Security and Release workflows and release
   scripts shared with the other OCPP libraries. ([#1])
 
-[Unreleased]: https://github.com/evcorehq/ocpp201j/commits/main
+[Unreleased]: https://github.com/evcorehq/ocpp201j/compare/v1.0.0...HEAD
+[1.0.0]: https://github.com/evcorehq/ocpp201j/releases/tag/v1.0.0
 [#1]: https://github.com/evcorehq/ocpp201j/pull/1
 [#2]: https://github.com/evcorehq/ocpp201j/pull/2
 [#3]: https://github.com/evcorehq/ocpp201j/pull/3
