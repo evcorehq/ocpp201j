@@ -1,0 +1,12 @@
+{
+ "full": {
+  "checksum": "A1",
+  "customData": {
+   "vendorId": "org.example",
+   "note": "A1"
+  }
+ },
+ "minimal": {
+  "checksum": "A1"
+ }
+}

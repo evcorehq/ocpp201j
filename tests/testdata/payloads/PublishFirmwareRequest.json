@@ -1,0 +1,18 @@
+{
+ "full": {
+  "location": "A1",
+  "retries": 1,
+  "checksum": "A1",
+  "requestId": 1,
+  "retryInterval": 1,
+  "customData": {
+   "vendorId": "org.example",
+   "note": "A1"
+  }
+ },
+ "minimal": {
+  "location": "A1",
+  "checksum": "A1",
+  "requestId": 1
+ }
+}
