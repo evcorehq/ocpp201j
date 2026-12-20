@@ -41,6 +41,10 @@ with the section names of Conventional Changelog. The project follows
   SetNetworkProfile, SetVariableMonitoring and SetVariables. It adds the
   field types boolean and decimal: a decimal with an exponent, such as
   1.5e1, is read in decimal notation. ([#4])
+- Add the payload codec of the security messages: CertificateSigned,
+  DeleteCertificate, Get15118EVCertificate, GetCertificateStatus,
+  GetInstalledCertificateIds, InstallCertificate, SecurityEventNotification
+  and SignCertificate. ([#5])
 
 ### Build System
 
@@ -53,3 +57,4 @@ with the section names of Conventional Changelog. The project follows
 [#2]: https://github.com/evcorehq/ocpp201j/pull/2
 [#3]: https://github.com/evcorehq/ocpp201j/pull/3
 [#4]: https://github.com/evcorehq/ocpp201j/pull/4
+[#5]: https://github.com/evcorehq/ocpp201j/pull/5
