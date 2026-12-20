@@ -25,8 +25,8 @@ the library of the part that states it:
 
 | Library | Part of OCPP 2.0.1 |
 |---|---|
-| [`ocpp201types`](https://github.com/aasanchez/ocpp201types) | Part 2, datatypes, enumerations and primitive types, and their rules |
-| [`ocpp201messages`](https://github.com/aasanchez/ocpp201messages) | Part 2, chapter 1, Messages, and the rules of their fields |
+| [`ocpp201types`](https://github.com/evcorehq/ocpp201types) | Part 2, datatypes, enumerations and primitive types, and their rules |
+| [`ocpp201messages`](https://github.com/evcorehq/ocpp201messages) | Part 2, chapter 1, Messages, and the rules of their fields |
 | [`ocpp201j`](https://github.com/evcorehq/ocpp201j) | Part 4: JSON over WebSockets, message structures, schemas and CALLERROR |
 
 Every library follows its spec with the published errata. Where the
@@ -136,7 +136,7 @@ result, err := ocpp201j.NewCallResult(call.MessageId(), payload)
 
 `DecodeRequest` and `EncodeRequest` take the Request of an Action, and
 `DecodeResponse` and `EncodeResponse` its Response, as the packages of
-[`ocpp201messages`](https://github.com/aasanchez/ocpp201messages) define
+[`ocpp201messages`](https://github.com/evcorehq/ocpp201messages) define
 them. The compiler rejects any other type.
 
 ### Sign and verify a message
@@ -326,9 +326,9 @@ Other sources:
 - [OCPP 2.0.1 as Markdown](https://github.com/aasanchez/ocpp.md), the spec
   source of this project
 - [`ocpp201messages`
-  documentation](https://pkg.go.dev/github.com/aasanchez/ocpp201messages)
+  documentation](https://pkg.go.dev/github.com/evcorehq/ocpp201messages)
 - [`ocpp201types`
-  documentation](https://pkg.go.dev/github.com/aasanchez/ocpp201types)
+  documentation](https://pkg.go.dev/github.com/evcorehq/ocpp201types)
 
 ## Security
 

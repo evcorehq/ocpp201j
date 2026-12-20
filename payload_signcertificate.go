@@ -3,8 +3,8 @@ package ocpp201j
 import (
 	"encoding/json"
 
-	"github.com/aasanchez/ocpp201messages/signcertificate"
-	types "github.com/aasanchez/ocpp201types"
+	"github.com/evcorehq/ocpp201messages/signcertificate"
+	types "github.com/evcorehq/ocpp201types"
 )
 
 // Sections of SignCertificateRequest and SignCertificateResponse in OCPP 2.0.1

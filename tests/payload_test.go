@@ -7,13 +7,13 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/aasanchez/ocpp201messages/authorize"
-	"github.com/aasanchez/ocpp201messages/bootnotification"
-	"github.com/aasanchez/ocpp201messages/datatransfer"
-	"github.com/aasanchez/ocpp201messages/heartbeat"
-	"github.com/aasanchez/ocpp201messages/sendlocallist"
-	types "github.com/aasanchez/ocpp201types"
 	"github.com/evcorehq/ocpp201j"
+	"github.com/evcorehq/ocpp201messages/authorize"
+	"github.com/evcorehq/ocpp201messages/bootnotification"
+	"github.com/evcorehq/ocpp201messages/datatransfer"
+	"github.com/evcorehq/ocpp201messages/heartbeat"
+	"github.com/evcorehq/ocpp201messages/sendlocallist"
+	types "github.com/evcorehq/ocpp201types"
 )
 
 // Payloads, fields and sections that the generic tests use.

@@ -5,8 +5,8 @@ import (
 	"strings"
 	"testing"
 
-	types "github.com/aasanchez/ocpp201types"
 	"github.com/evcorehq/ocpp201j"
+	types "github.com/evcorehq/ocpp201types"
 )
 
 func TestPayloadError_Error(t *testing.T) {

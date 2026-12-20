@@ -3,7 +3,7 @@ package ocpp201j
 import (
 	"encoding/json"
 
-	"github.com/aasanchez/ocpp201messages/gettransactionstatus"
+	"github.com/evcorehq/ocpp201messages/gettransactionstatus"
 )
 
 // Sections of GetTransactionStatusRequest and GetTransactionStatusResponse in

@@ -3,7 +3,7 @@ package ocpp201j
 import (
 	"encoding/json"
 
-	"github.com/aasanchez/ocpp201messages/costupdated"
+	"github.com/evcorehq/ocpp201messages/costupdated"
 )
 
 // Sections of CostUpdatedRequest and CostUpdatedResponse in OCPP 2.0.1 Part 2.

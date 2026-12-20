@@ -3,7 +3,7 @@ package ocpp201j
 import (
 	"testing"
 
-	types "github.com/aasanchez/ocpp201types"
+	types "github.com/evcorehq/ocpp201types"
 )
 
 // plainDecimal is a decimal in decimal notation, which the functions keep.

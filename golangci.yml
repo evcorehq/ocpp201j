@@ -37,7 +37,7 @@ linters:
       # is a test input on purpose: the constructors must reject it. Its
       # fields are unexported, so it cannot list them.
       allow-empty-patterns:
-        - '^github\.com/aasanchez/ocpp201types\.(Integer|Decimal|DateTime|String[0-9]+|IdentifierString[0-9]+|[A-Za-z]+Type|ValidationError)$'
+        - '^github\.com/evcorehq/ocpp201types\.(Integer|Decimal|DateTime|String[0-9]+|IdentifierString[0-9]+|[A-Za-z]+Type|ValidationError)$'
     wsl_v5:
       allow-first-in-block: true
       allow-whole-block: false
@@ -70,15 +70,15 @@ linters:
       # The errors of ocpp201types are *ValidationError values that carry
       # their own field path. Wrapping them again would print the path twice.
       ignore-package-globs:
-        - github.com/aasanchez/ocpp201types
+        - github.com/evcorehq/ocpp201types
     depguard:
       rules:
         main:
           allow:
             - $gostd
             - github.com/evcorehq/ocpp201j
-            - github.com/aasanchez/ocpp201messages
-            - github.com/aasanchez/ocpp201types
+            - github.com/evcorehq/ocpp201messages
+            - github.com/evcorehq/ocpp201types
   exclusions:
     rules:
       # An enumeration constant takes its name and its value from the

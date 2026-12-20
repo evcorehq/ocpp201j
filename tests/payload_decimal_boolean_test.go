@@ -4,9 +4,9 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/aasanchez/ocpp201messages/customerinformation"
-	"github.com/aasanchez/ocpp201messages/setvariablemonitoring"
 	"github.com/evcorehq/ocpp201j"
+	"github.com/evcorehq/ocpp201messages/customerinformation"
+	"github.com/evcorehq/ocpp201messages/setvariablemonitoring"
 )
 
 const (

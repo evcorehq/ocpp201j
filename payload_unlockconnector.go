@@ -3,8 +3,8 @@ package ocpp201j
 import (
 	"encoding/json"
 
-	"github.com/aasanchez/ocpp201messages/unlockconnector"
-	types "github.com/aasanchez/ocpp201types"
+	"github.com/evcorehq/ocpp201messages/unlockconnector"
+	types "github.com/evcorehq/ocpp201types"
 )
 
 // Sections of UnlockConnectorRequest and UnlockConnectorResponse in OCPP 2.0.1

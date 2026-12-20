@@ -3,7 +3,7 @@ package ocpp201j
 import (
 	"encoding/json"
 
-	"github.com/aasanchez/ocpp201messages/notifycustomerinformation"
+	"github.com/evcorehq/ocpp201messages/notifycustomerinformation"
 )
 
 // Sections of NotifyCustomerInformationRequest and

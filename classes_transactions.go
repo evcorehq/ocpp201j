@@ -3,7 +3,7 @@ package ocpp201j
 import (
 	"encoding/json"
 
-	types "github.com/aasanchez/ocpp201types"
+	types "github.com/evcorehq/ocpp201types"
 )
 
 // readChargingProfileType reads the fields of a ChargingProfileType.

@@ -5,10 +5,10 @@ import (
 	"errors"
 	"fmt"
 
-	"github.com/aasanchez/ocpp201messages/bootnotification"
-	"github.com/aasanchez/ocpp201messages/heartbeat"
-	types "github.com/aasanchez/ocpp201types"
 	"github.com/evcorehq/ocpp201j"
+	"github.com/evcorehq/ocpp201messages/bootnotification"
+	"github.com/evcorehq/ocpp201messages/heartbeat"
+	types "github.com/evcorehq/ocpp201types"
 )
 
 // DecodeRequest reads the Payload of the BootNotification example of

@@ -35,7 +35,7 @@
 // [DecodeRequest] reads the Payload of a Call into the Request of its
 // Action, and [DecodeResponse] reads the Payload of a CallResult into the
 // Response of the Action of the Call it answers. The types are those of
-// github.com/aasanchez/ocpp201messages. [EncodeRequest] and
+// github.com/evcorehq/ocpp201messages. [EncodeRequest] and
 // [EncodeResponse] write such a message as JSON, for [NewCall] and
 // [NewCallResult]. The application chooses the type from the Action:
 //
@@ -101,6 +101,6 @@
 // does not open or manage WebSocket connections, keep track of the CALLs in
 // progress, apply timeouts or decide when to send a CALLERROR: that is the
 // work of the application. The rules of the OCPP 2.0.1 messages and
-// datatypes (Part 2) belong to github.com/aasanchez/ocpp201messages and
-// github.com/aasanchez/ocpp201types.
+// datatypes (Part 2) belong to github.com/evcorehq/ocpp201messages and
+// github.com/evcorehq/ocpp201types.
 package ocpp201j

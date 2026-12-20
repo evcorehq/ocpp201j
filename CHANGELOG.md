@@ -8,6 +8,21 @@ with the section names of Conventional Changelog. The project follows
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-20
+
+This release follows `ocpp201messages` and `ocpp201types` to their new module
+paths in the `evcorehq` GitHub organization. The names and the behavior of the
+API do not change, but the API now uses the message and type packages from their
+new paths.
+
+### Build System
+
+- Require `github.com/evcorehq/ocpp201messages` v1.1.0 and
+  `github.com/evcorehq/ocpp201types` v1.2.0, the first releases at their new
+  paths. They were `github.com/aasanchez/ocpp201messages` and
+  `github.com/aasanchez/ocpp201types`. Code that uses this module with the types
+  of those modules must import the new paths. ([#15])
+
 ## [1.0.0] - 2026-12-20
 
 The first stable release. It holds the RPC framework of OCPP 2.0.1
@@ -105,7 +120,8 @@ library.
   configuration, CI, Weekly, Security and Release workflows and release
   scripts shared with the other OCPP libraries. ([#1])
 
-[Unreleased]: https://github.com/evcorehq/ocpp201j/compare/v1.0.0...HEAD
+[Unreleased]: https://github.com/evcorehq/ocpp201j/compare/v1.1.0...HEAD
+[1.1.0]: https://github.com/evcorehq/ocpp201j/compare/v1.0.0...v1.1.0
 [1.0.0]: https://github.com/evcorehq/ocpp201j/releases/tag/v1.0.0
 [#1]: https://github.com/evcorehq/ocpp201j/pull/1
 [#2]: https://github.com/evcorehq/ocpp201j/pull/2
@@ -119,3 +135,4 @@ library.
 [#10]: https://github.com/evcorehq/ocpp201j/pull/10
 [#11]: https://github.com/evcorehq/ocpp201j/pull/11
 [#13]: https://github.com/evcorehq/ocpp201j/pull/13
+[#15]: https://github.com/evcorehq/ocpp201j/pull/15
