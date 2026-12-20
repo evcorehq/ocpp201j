@@ -66,6 +66,11 @@ with the section names of Conventional Changelog. The project follows
   against its schema, one field at a time (missing required field,
   undefined field, empty optional field, wrong JSON type, maxLength, enum,
   date-time, integer fraction, minimum and maximum, and maxItems). ([#9])
+- Add the opt-in suites: fuzzers for `Parse`, `NewMessageId`,
+  `ParseErrorCode` and the 128 payloads (`./tests_fuzz`), race tests for
+  `Parse`, the constructors and the payload codec (`./tests_race`), and
+  benchmarks for parsing, marshaling, decoding and encoding
+  (`./tests_benchmark`). ([#10])
 
 ### Build System
 
@@ -83,3 +88,4 @@ with the section names of Conventional Changelog. The project follows
 [#7]: https://github.com/evcorehq/ocpp201j/pull/7
 [#8]: https://github.com/evcorehq/ocpp201j/pull/8
 [#9]: https://github.com/evcorehq/ocpp201j/pull/9
+[#10]: https://github.com/evcorehq/ocpp201j/pull/10
