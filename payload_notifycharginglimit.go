@@ -3,8 +3,8 @@ package ocpp201j
 import (
 	"encoding/json"
 
-	"github.com/aasanchez/ocpp201messages/notifycharginglimit"
-	types "github.com/aasanchez/ocpp201types"
+	"github.com/evcorehq/ocpp201messages/notifycharginglimit"
+	types "github.com/evcorehq/ocpp201types"
 )
 
 // Sections of NotifyChargingLimitRequest and NotifyChargingLimitResponse in

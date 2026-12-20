@@ -3,8 +3,8 @@ package ocpp201j
 import (
 	"encoding/json"
 
-	"github.com/aasanchez/ocpp201messages/certificatesigned"
-	types "github.com/aasanchez/ocpp201types"
+	"github.com/evcorehq/ocpp201messages/certificatesigned"
+	types "github.com/evcorehq/ocpp201types"
 )
 
 // Sections of CertificateSignedRequest and CertificateSignedResponse in OCPP

@@ -1,7 +1,7 @@
 package ocpp201j
 
 import (
-	types "github.com/aasanchez/ocpp201types"
+	types "github.com/evcorehq/ocpp201types"
 )
 
 // readCertificateHashDataChainType reads the fields of a

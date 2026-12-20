@@ -3,8 +3,8 @@ package ocpp201j
 import (
 	"encoding/json"
 
-	"github.com/aasanchez/ocpp201messages/notifydisplaymessages"
-	types "github.com/aasanchez/ocpp201types"
+	"github.com/evcorehq/ocpp201messages/notifydisplaymessages"
+	types "github.com/evcorehq/ocpp201types"
 )
 
 // Sections of NotifyDisplayMessagesRequest and NotifyDisplayMessagesResponse in

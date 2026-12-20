@@ -3,8 +3,8 @@ package ocpp201j
 import (
 	"encoding/json"
 
-	"github.com/aasanchez/ocpp201messages/metervalues"
-	types "github.com/aasanchez/ocpp201types"
+	"github.com/evcorehq/ocpp201messages/metervalues"
+	types "github.com/evcorehq/ocpp201types"
 )
 
 // Sections of MeterValuesRequest and MeterValuesResponse in OCPP 2.0.1 Part 2.

@@ -3,7 +3,7 @@ package ocpp201j
 import (
 	"encoding/json"
 
-	types "github.com/aasanchez/ocpp201types"
+	types "github.com/evcorehq/ocpp201types"
 )
 
 // textValue is a primitive string type of ocpp201types, such as String20 or

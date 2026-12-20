@@ -3,8 +3,8 @@ package ocpp201j
 import (
 	"encoding/json"
 
-	"github.com/aasanchez/ocpp201messages/getreport"
-	types "github.com/aasanchez/ocpp201types"
+	"github.com/evcorehq/ocpp201messages/getreport"
+	types "github.com/evcorehq/ocpp201types"
 )
 
 // Sections of GetReportRequest and GetReportResponse in OCPP 2.0.1 Part 2.

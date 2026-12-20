@@ -9,7 +9,7 @@ import (
 	"strconv"
 	"strings"
 
-	types "github.com/aasanchez/ocpp201types"
+	types "github.com/evcorehq/ocpp201types"
 )
 
 // References and rules that [PayloadError] cites for the faults that this

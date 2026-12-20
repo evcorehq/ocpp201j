@@ -3,7 +3,7 @@ package ocpp201j
 import (
 	"encoding/json"
 
-	"github.com/aasanchez/ocpp201messages/getlocallistversion"
+	"github.com/evcorehq/ocpp201messages/getlocallistversion"
 )
 
 // Sections of GetLocalListVersionRequest and GetLocalListVersionResponse in

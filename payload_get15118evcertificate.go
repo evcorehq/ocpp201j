@@ -3,8 +3,8 @@ package ocpp201j
 import (
 	"encoding/json"
 
-	"github.com/aasanchez/ocpp201messages/get15118evcertificate"
-	types "github.com/aasanchez/ocpp201types"
+	"github.com/evcorehq/ocpp201messages/get15118evcertificate"
+	types "github.com/evcorehq/ocpp201types"
 )
 
 // Sections of Get15118EVCertificateRequest and Get15118EVCertificateResponse in

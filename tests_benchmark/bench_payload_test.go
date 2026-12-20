@@ -6,11 +6,11 @@ import (
 	"encoding/json"
 	"testing"
 
-	"github.com/aasanchez/ocpp201messages/bootnotification"
-	"github.com/aasanchez/ocpp201messages/heartbeat"
-	"github.com/aasanchez/ocpp201messages/setchargingprofile"
-	"github.com/aasanchez/ocpp201messages/transactionevent"
 	"github.com/evcorehq/ocpp201j"
+	"github.com/evcorehq/ocpp201messages/bootnotification"
+	"github.com/evcorehq/ocpp201messages/heartbeat"
+	"github.com/evcorehq/ocpp201messages/setchargingprofile"
+	"github.com/evcorehq/ocpp201messages/transactionevent"
 )
 
 // Sample payloads that the payload benchmarks decode and encode.

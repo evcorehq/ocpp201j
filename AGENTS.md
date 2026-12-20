@@ -16,10 +16,10 @@ items for Part 4. It holds nothing else:
 
 - The datatypes, enumerations and primitive types of Part 2, such as
   `String20`, `IdTokenType` and `ChargingProfileType`, and their rules
-  belong to [`ocpp201types`](https://github.com/aasanchez/ocpp201types).
+  belong to [`ocpp201types`](https://github.com/evcorehq/ocpp201types).
 - The messages of Part 2, chapter 1 (Messages) and the rules of their
   fields belong to
-  [`ocpp201messages`](https://github.com/aasanchez/ocpp201messages).
+  [`ocpp201messages`](https://github.com/evcorehq/ocpp201messages).
 - WebSocket connections, compression, timeouts, matching a `CallResult` to
   its `Call`, routing through a Local Controller and every other piece of
   workflow belong to the application.

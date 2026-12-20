@@ -3,7 +3,7 @@ package ocpp201j
 import (
 	"encoding/json"
 
-	"github.com/aasanchez/ocpp201messages/securityeventnotification"
+	"github.com/evcorehq/ocpp201messages/securityeventnotification"
 )
 
 // Sections of SecurityEventNotificationRequest and

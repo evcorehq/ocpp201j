@@ -3,7 +3,7 @@ package ocpp201j
 import (
 	"encoding/json"
 
-	"github.com/aasanchez/ocpp201messages/heartbeat"
+	"github.com/evcorehq/ocpp201messages/heartbeat"
 )
 
 // Sections of HeartbeatRequest and HeartbeatResponse in OCPP 2.0.1 Part 2.

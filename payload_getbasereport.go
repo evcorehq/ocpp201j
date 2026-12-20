@@ -3,8 +3,8 @@ package ocpp201j
 import (
 	"encoding/json"
 
-	"github.com/aasanchez/ocpp201messages/getbasereport"
-	types "github.com/aasanchez/ocpp201types"
+	"github.com/evcorehq/ocpp201messages/getbasereport"
+	types "github.com/evcorehq/ocpp201types"
 )
 
 // Sections of GetBaseReportRequest and GetBaseReportResponse in OCPP 2.0.1 Part

@@ -5,7 +5,7 @@ import (
 	"strconv"
 	"strings"
 
-	types "github.com/aasanchez/ocpp201types"
+	types "github.com/evcorehq/ocpp201types"
 )
 
 // typeDecimal is the field type decimal.

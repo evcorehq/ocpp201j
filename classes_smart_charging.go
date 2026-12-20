@@ -1,7 +1,7 @@
 package ocpp201j
 
 import (
-	types "github.com/aasanchez/ocpp201types"
+	types "github.com/evcorehq/ocpp201types"
 )
 
 // readACChargingParametersType reads the fields of a ACChargingParametersType.

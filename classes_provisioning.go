@@ -3,7 +3,7 @@ package ocpp201j
 import (
 	"encoding/json"
 
-	types "github.com/aasanchez/ocpp201types"
+	types "github.com/evcorehq/ocpp201types"
 )
 
 // readAPNType reads the fields of a APNType.

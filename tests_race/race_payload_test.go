@@ -7,9 +7,9 @@ import (
 	"fmt"
 	"testing"
 
-	"github.com/aasanchez/ocpp201messages/setchargingprofile"
-	"github.com/aasanchez/ocpp201messages/transactionevent"
 	"github.com/evcorehq/ocpp201j"
+	"github.com/evcorehq/ocpp201messages/setchargingprofile"
+	"github.com/evcorehq/ocpp201messages/transactionevent"
 )
 
 const (
