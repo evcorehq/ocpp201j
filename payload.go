@@ -10,17 +10,20 @@ import (
 	"github.com/aasanchez/ocpp201messages/changeavailability"
 	"github.com/aasanchez/ocpp201messages/clearcache"
 	"github.com/aasanchez/ocpp201messages/clearchargingprofile"
+	"github.com/aasanchez/ocpp201messages/cleardisplaymessage"
 	"github.com/aasanchez/ocpp201messages/clearedcharginglimit"
 	"github.com/aasanchez/ocpp201messages/clearvariablemonitoring"
 	"github.com/aasanchez/ocpp201messages/costupdated"
 	"github.com/aasanchez/ocpp201messages/customerinformation"
 	"github.com/aasanchez/ocpp201messages/datatransfer"
 	"github.com/aasanchez/ocpp201messages/deletecertificate"
+	"github.com/aasanchez/ocpp201messages/firmwarestatusnotification"
 	"github.com/aasanchez/ocpp201messages/get15118evcertificate"
 	"github.com/aasanchez/ocpp201messages/getbasereport"
 	"github.com/aasanchez/ocpp201messages/getcertificatestatus"
 	"github.com/aasanchez/ocpp201messages/getchargingprofiles"
 	"github.com/aasanchez/ocpp201messages/getcompositeschedule"
+	"github.com/aasanchez/ocpp201messages/getdisplaymessages"
 	"github.com/aasanchez/ocpp201messages/getinstalledcertificateids"
 	"github.com/aasanchez/ocpp201messages/getlocallistversion"
 	"github.com/aasanchez/ocpp201messages/getlog"
@@ -34,11 +37,14 @@ import (
 	"github.com/aasanchez/ocpp201messages/metervalues"
 	"github.com/aasanchez/ocpp201messages/notifycharginglimit"
 	"github.com/aasanchez/ocpp201messages/notifycustomerinformation"
+	"github.com/aasanchez/ocpp201messages/notifydisplaymessages"
 	"github.com/aasanchez/ocpp201messages/notifyevchargingneeds"
 	"github.com/aasanchez/ocpp201messages/notifyevchargingschedule"
 	"github.com/aasanchez/ocpp201messages/notifyevent"
 	"github.com/aasanchez/ocpp201messages/notifymonitoringreport"
 	"github.com/aasanchez/ocpp201messages/notifyreport"
+	"github.com/aasanchez/ocpp201messages/publishfirmware"
+	"github.com/aasanchez/ocpp201messages/publishfirmwarestatusnotification"
 	"github.com/aasanchez/ocpp201messages/reportchargingprofiles"
 	"github.com/aasanchez/ocpp201messages/requeststarttransaction"
 	"github.com/aasanchez/ocpp201messages/requeststoptransaction"
@@ -48,6 +54,7 @@ import (
 	"github.com/aasanchez/ocpp201messages/securityeventnotification"
 	"github.com/aasanchez/ocpp201messages/sendlocallist"
 	"github.com/aasanchez/ocpp201messages/setchargingprofile"
+	"github.com/aasanchez/ocpp201messages/setdisplaymessage"
 	"github.com/aasanchez/ocpp201messages/setmonitoringbase"
 	"github.com/aasanchez/ocpp201messages/setmonitoringlevel"
 	"github.com/aasanchez/ocpp201messages/setnetworkprofile"
@@ -58,6 +65,8 @@ import (
 	"github.com/aasanchez/ocpp201messages/transactionevent"
 	"github.com/aasanchez/ocpp201messages/triggermessage"
 	"github.com/aasanchez/ocpp201messages/unlockconnector"
+	"github.com/aasanchez/ocpp201messages/unpublishfirmware"
+	"github.com/aasanchez/ocpp201messages/updatefirmware"
 )
 
 // RequestPayload is the set of OCPP 2.0.1 requests that [DecodeRequest]
@@ -72,17 +81,20 @@ type RequestPayload interface {
 		changeavailability.Request |
 		clearcache.Request |
 		clearchargingprofile.Request |
+		cleardisplaymessage.Request |
 		clearedcharginglimit.Request |
 		clearvariablemonitoring.Request |
 		costupdated.Request |
 		customerinformation.Request |
 		datatransfer.Request |
 		deletecertificate.Request |
+		firmwarestatusnotification.Request |
 		get15118evcertificate.Request |
 		getbasereport.Request |
 		getcertificatestatus.Request |
 		getchargingprofiles.Request |
 		getcompositeschedule.Request |
+		getdisplaymessages.Request |
 		getinstalledcertificateids.Request |
 		getlocallistversion.Request |
 		getlog.Request |
@@ -96,11 +108,14 @@ type RequestPayload interface {
 		metervalues.Request |
 		notifycharginglimit.Request |
 		notifycustomerinformation.Request |
+		notifydisplaymessages.Request |
 		notifyevchargingneeds.Request |
 		notifyevchargingschedule.Request |
 		notifyevent.Request |
 		notifymonitoringreport.Request |
 		notifyreport.Request |
+		publishfirmware.Request |
+		publishfirmwarestatusnotification.Request |
 		reportchargingprofiles.Request |
 		requeststarttransaction.Request |
 		requeststoptransaction.Request |
@@ -110,6 +125,7 @@ type RequestPayload interface {
 		securityeventnotification.Request |
 		sendlocallist.Request |
 		setchargingprofile.Request |
+		setdisplaymessage.Request |
 		setmonitoringbase.Request |
 		setmonitoringlevel.Request |
 		setnetworkprofile.Request |
@@ -119,7 +135,9 @@ type RequestPayload interface {
 		statusnotification.Request |
 		transactionevent.Request |
 		triggermessage.Request |
-		unlockconnector.Request
+		unlockconnector.Request |
+		unpublishfirmware.Request |
+		updatefirmware.Request
 }
 
 // ResponsePayload is the set of OCPP 2.0.1 responses that [DecodeResponse]
@@ -134,17 +152,20 @@ type ResponsePayload interface {
 		changeavailability.Response |
 		clearcache.Response |
 		clearchargingprofile.Response |
+		cleardisplaymessage.Response |
 		clearedcharginglimit.Response |
 		clearvariablemonitoring.Response |
 		costupdated.Response |
 		customerinformation.Response |
 		datatransfer.Response |
 		deletecertificate.Response |
+		firmwarestatusnotification.Response |
 		get15118evcertificate.Response |
 		getbasereport.Response |
 		getcertificatestatus.Response |
 		getchargingprofiles.Response |
 		getcompositeschedule.Response |
+		getdisplaymessages.Response |
 		getinstalledcertificateids.Response |
 		getlocallistversion.Response |
 		getlog.Response |
@@ -158,11 +179,14 @@ type ResponsePayload interface {
 		metervalues.Response |
 		notifycharginglimit.Response |
 		notifycustomerinformation.Response |
+		notifydisplaymessages.Response |
 		notifyevchargingneeds.Response |
 		notifyevchargingschedule.Response |
 		notifyevent.Response |
 		notifymonitoringreport.Response |
 		notifyreport.Response |
+		publishfirmware.Response |
+		publishfirmwarestatusnotification.Response |
 		reportchargingprofiles.Response |
 		requeststarttransaction.Response |
 		requeststoptransaction.Response |
@@ -172,6 +196,7 @@ type ResponsePayload interface {
 		securityeventnotification.Response |
 		sendlocallist.Response |
 		setchargingprofile.Response |
+		setdisplaymessage.Response |
 		setmonitoringbase.Response |
 		setmonitoringlevel.Response |
 		setnetworkprofile.Response |
@@ -181,7 +206,9 @@ type ResponsePayload interface {
 		statusnotification.Response |
 		transactionevent.Response |
 		triggermessage.Response |
-		unlockconnector.Response
+		unlockconnector.Response |
+		unpublishfirmware.Response |
+		updatefirmware.Response
 }
 
 // decoderFunc decodes payload into target if target points to one of the
@@ -205,17 +232,20 @@ func decodeTarget(target any, payload json.RawMessage) error {
 		decodeChangeAvailability,
 		decodeClearCache,
 		decodeClearChargingProfile,
+		decodeClearDisplayMessage,
 		decodeClearVariableMonitoring,
 		decodeClearedChargingLimit,
 		decodeCostUpdated,
 		decodeCustomerInformation,
 		decodeDataTransfer,
 		decodeDeleteCertificate,
+		decodeFirmwareStatusNotification,
 		decodeGet15118EVCertificate,
 		decodeGetBaseReport,
 		decodeGetCertificateStatus,
 		decodeGetChargingProfiles,
 		decodeGetCompositeSchedule,
+		decodeGetDisplayMessages,
 		decodeGetInstalledCertificateIds,
 		decodeGetLocalListVersion,
 		decodeGetLog,
@@ -229,11 +259,14 @@ func decodeTarget(target any, payload json.RawMessage) error {
 		decodeMeterValues,
 		decodeNotifyChargingLimit,
 		decodeNotifyCustomerInformation,
+		decodeNotifyDisplayMessages,
 		decodeNotifyEVChargingNeeds,
 		decodeNotifyEVChargingSchedule,
 		decodeNotifyEvent,
 		decodeNotifyMonitoringReport,
 		decodeNotifyReport,
+		decodePublishFirmware,
+		decodePublishFirmwareStatusNotification,
 		decodeReportChargingProfiles,
 		decodeRequestStartTransaction,
 		decodeRequestStopTransaction,
@@ -243,6 +276,7 @@ func decodeTarget(target any, payload json.RawMessage) error {
 		decodeSecurityEventNotification,
 		decodeSendLocalList,
 		decodeSetChargingProfile,
+		decodeSetDisplayMessage,
 		decodeSetMonitoringBase,
 		decodeSetMonitoringLevel,
 		decodeSetNetworkProfile,
@@ -253,6 +287,8 @@ func decodeTarget(target any, payload json.RawMessage) error {
 		decodeTransactionEvent,
 		decodeTriggerMessage,
 		decodeUnlockConnector,
+		decodeUnpublishFirmware,
+		decodeUpdateFirmware,
 	} {
 		if handled, err := decode(target, payload); handled {
 			return err
@@ -274,17 +310,20 @@ func encodeValue(value any) (json.RawMessage, error) {
 		encodeChangeAvailability,
 		encodeClearCache,
 		encodeClearChargingProfile,
+		encodeClearDisplayMessage,
 		encodeClearVariableMonitoring,
 		encodeClearedChargingLimit,
 		encodeCostUpdated,
 		encodeCustomerInformation,
 		encodeDataTransfer,
 		encodeDeleteCertificate,
+		encodeFirmwareStatusNotification,
 		encodeGet15118EVCertificate,
 		encodeGetBaseReport,
 		encodeGetCertificateStatus,
 		encodeGetChargingProfiles,
 		encodeGetCompositeSchedule,
+		encodeGetDisplayMessages,
 		encodeGetInstalledCertificateIds,
 		encodeGetLocalListVersion,
 		encodeGetLog,
@@ -298,11 +337,14 @@ func encodeValue(value any) (json.RawMessage, error) {
 		encodeMeterValues,
 		encodeNotifyChargingLimit,
 		encodeNotifyCustomerInformation,
+		encodeNotifyDisplayMessages,
 		encodeNotifyEVChargingNeeds,
 		encodeNotifyEVChargingSchedule,
 		encodeNotifyEvent,
 		encodeNotifyMonitoringReport,
 		encodeNotifyReport,
+		encodePublishFirmware,
+		encodePublishFirmwareStatusNotification,
 		encodeReportChargingProfiles,
 		encodeRequestStartTransaction,
 		encodeRequestStopTransaction,
@@ -312,6 +354,7 @@ func encodeValue(value any) (json.RawMessage, error) {
 		encodeSecurityEventNotification,
 		encodeSendLocalList,
 		encodeSetChargingProfile,
+		encodeSetDisplayMessage,
 		encodeSetMonitoringBase,
 		encodeSetMonitoringLevel,
 		encodeSetNetworkProfile,
@@ -322,6 +365,8 @@ func encodeValue(value any) (json.RawMessage, error) {
 		encodeTransactionEvent,
 		encodeTriggerMessage,
 		encodeUnlockConnector,
+		encodeUnpublishFirmware,
+		encodeUpdateFirmware,
 	} {
 		if data, handled, err := encode(value); handled {
 			return data, err

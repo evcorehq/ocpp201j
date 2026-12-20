@@ -1,0 +1,16 @@
+{
+ "full": {
+  "status": "Idle",
+  "location": [
+   "A1"
+  ],
+  "requestId": 1,
+  "customData": {
+   "vendorId": "org.example",
+   "note": "A1"
+  }
+ },
+ "minimal": {
+  "status": "Idle"
+ }
+}

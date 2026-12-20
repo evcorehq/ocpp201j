@@ -54,6 +54,10 @@ with the section names of Conventional Changelog. The project follows
   GetCompositeSchedule, NotifyChargingLimit, NotifyEVChargingNeeds,
   NotifyEVChargingSchedule, ReportChargingProfiles and SetChargingProfile.
   ([#7])
+- Add the payload codec of the firmware and display messages:
+  ClearDisplayMessage, FirmwareStatusNotification, GetDisplayMessages,
+  NotifyDisplayMessages, PublishFirmware, PublishFirmwareStatusNotification,
+  SetDisplayMessage, UnpublishFirmware and UpdateFirmware. ([#8])
 
 ### Build System
 
@@ -69,3 +73,4 @@ with the section names of Conventional Changelog. The project follows
 [#5]: https://github.com/evcorehq/ocpp201j/pull/5
 [#6]: https://github.com/evcorehq/ocpp201j/pull/6
 [#7]: https://github.com/evcorehq/ocpp201j/pull/7
+[#8]: https://github.com/evcorehq/ocpp201j/pull/8

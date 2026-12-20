@@ -10,17 +10,20 @@ import (
 	"github.com/aasanchez/ocpp201messages/changeavailability"
 	"github.com/aasanchez/ocpp201messages/clearcache"
 	"github.com/aasanchez/ocpp201messages/clearchargingprofile"
+	"github.com/aasanchez/ocpp201messages/cleardisplaymessage"
 	"github.com/aasanchez/ocpp201messages/clearedcharginglimit"
 	"github.com/aasanchez/ocpp201messages/clearvariablemonitoring"
 	"github.com/aasanchez/ocpp201messages/costupdated"
 	"github.com/aasanchez/ocpp201messages/customerinformation"
 	"github.com/aasanchez/ocpp201messages/datatransfer"
 	"github.com/aasanchez/ocpp201messages/deletecertificate"
+	"github.com/aasanchez/ocpp201messages/firmwarestatusnotification"
 	"github.com/aasanchez/ocpp201messages/get15118evcertificate"
 	"github.com/aasanchez/ocpp201messages/getbasereport"
 	"github.com/aasanchez/ocpp201messages/getcertificatestatus"
 	"github.com/aasanchez/ocpp201messages/getchargingprofiles"
 	"github.com/aasanchez/ocpp201messages/getcompositeschedule"
+	"github.com/aasanchez/ocpp201messages/getdisplaymessages"
 	"github.com/aasanchez/ocpp201messages/getinstalledcertificateids"
 	"github.com/aasanchez/ocpp201messages/getlocallistversion"
 	"github.com/aasanchez/ocpp201messages/getlog"
@@ -34,11 +37,14 @@ import (
 	"github.com/aasanchez/ocpp201messages/metervalues"
 	"github.com/aasanchez/ocpp201messages/notifycharginglimit"
 	"github.com/aasanchez/ocpp201messages/notifycustomerinformation"
+	"github.com/aasanchez/ocpp201messages/notifydisplaymessages"
 	"github.com/aasanchez/ocpp201messages/notifyevchargingneeds"
 	"github.com/aasanchez/ocpp201messages/notifyevchargingschedule"
 	"github.com/aasanchez/ocpp201messages/notifyevent"
 	"github.com/aasanchez/ocpp201messages/notifymonitoringreport"
 	"github.com/aasanchez/ocpp201messages/notifyreport"
+	"github.com/aasanchez/ocpp201messages/publishfirmware"
+	"github.com/aasanchez/ocpp201messages/publishfirmwarestatusnotification"
 	"github.com/aasanchez/ocpp201messages/reportchargingprofiles"
 	"github.com/aasanchez/ocpp201messages/requeststarttransaction"
 	"github.com/aasanchez/ocpp201messages/requeststoptransaction"
@@ -48,6 +54,7 @@ import (
 	"github.com/aasanchez/ocpp201messages/securityeventnotification"
 	"github.com/aasanchez/ocpp201messages/sendlocallist"
 	"github.com/aasanchez/ocpp201messages/setchargingprofile"
+	"github.com/aasanchez/ocpp201messages/setdisplaymessage"
 	"github.com/aasanchez/ocpp201messages/setmonitoringbase"
 	"github.com/aasanchez/ocpp201messages/setmonitoringlevel"
 	"github.com/aasanchez/ocpp201messages/setnetworkprofile"
@@ -58,6 +65,8 @@ import (
 	"github.com/aasanchez/ocpp201messages/transactionevent"
 	"github.com/aasanchez/ocpp201messages/triggermessage"
 	"github.com/aasanchez/ocpp201messages/unlockconnector"
+	"github.com/aasanchez/ocpp201messages/unpublishfirmware"
+	"github.com/aasanchez/ocpp201messages/updatefirmware"
 )
 
 func TestPayload_AuthorizeRequest(t *testing.T) {
@@ -1121,5 +1130,185 @@ func TestPayload_SetChargingProfileResponse(t *testing.T) {
 		t,
 		"SetChargingProfileResponse",
 		roundTripResponse[setchargingprofile.Response],
+	)
+}
+
+func TestPayload_ClearDisplayMessageRequest(t *testing.T) {
+	t.Parallel()
+
+	checkRoundTrip(
+		t,
+		"ClearDisplayMessageRequest",
+		roundTripRequest[cleardisplaymessage.Request],
+	)
+}
+
+func TestPayload_ClearDisplayMessageResponse(t *testing.T) {
+	t.Parallel()
+
+	checkRoundTrip(
+		t,
+		"ClearDisplayMessageResponse",
+		roundTripResponse[cleardisplaymessage.Response],
+	)
+}
+
+func TestPayload_FirmwareStatusNotificationRequest(t *testing.T) {
+	t.Parallel()
+
+	checkRoundTrip(
+		t,
+		"FirmwareStatusNotificationRequest",
+		roundTripRequest[firmwarestatusnotification.Request],
+	)
+}
+
+func TestPayload_FirmwareStatusNotificationResponse(t *testing.T) {
+	t.Parallel()
+
+	checkRoundTrip(
+		t,
+		"FirmwareStatusNotificationResponse",
+		roundTripResponse[firmwarestatusnotification.Response],
+	)
+}
+
+func TestPayload_GetDisplayMessagesRequest(t *testing.T) {
+	t.Parallel()
+
+	checkRoundTrip(
+		t,
+		"GetDisplayMessagesRequest",
+		roundTripRequest[getdisplaymessages.Request],
+	)
+}
+
+func TestPayload_GetDisplayMessagesResponse(t *testing.T) {
+	t.Parallel()
+
+	checkRoundTrip(
+		t,
+		"GetDisplayMessagesResponse",
+		roundTripResponse[getdisplaymessages.Response],
+	)
+}
+
+func TestPayload_NotifyDisplayMessagesRequest(t *testing.T) {
+	t.Parallel()
+
+	checkRoundTrip(
+		t,
+		"NotifyDisplayMessagesRequest",
+		roundTripRequest[notifydisplaymessages.Request],
+	)
+}
+
+func TestPayload_NotifyDisplayMessagesResponse(t *testing.T) {
+	t.Parallel()
+
+	checkRoundTrip(
+		t,
+		"NotifyDisplayMessagesResponse",
+		roundTripResponse[notifydisplaymessages.Response],
+	)
+}
+
+func TestPayload_PublishFirmwareRequest(t *testing.T) {
+	t.Parallel()
+
+	checkRoundTrip(
+		t,
+		"PublishFirmwareRequest",
+		roundTripRequest[publishfirmware.Request],
+	)
+}
+
+func TestPayload_PublishFirmwareResponse(t *testing.T) {
+	t.Parallel()
+
+	checkRoundTrip(
+		t,
+		"PublishFirmwareResponse",
+		roundTripResponse[publishfirmware.Response],
+	)
+}
+
+func TestPayload_PublishFirmwareStatusNotificationRequest(t *testing.T) {
+	t.Parallel()
+
+	checkRoundTrip(
+		t,
+		"PublishFirmwareStatusNotificationRequest",
+		roundTripRequest[publishfirmwarestatusnotification.Request],
+	)
+}
+
+func TestPayload_PublishFirmwareStatusNotificationResponse(t *testing.T) {
+	t.Parallel()
+
+	checkRoundTrip(
+		t,
+		"PublishFirmwareStatusNotificationResponse",
+		roundTripResponse[publishfirmwarestatusnotification.Response],
+	)
+}
+
+func TestPayload_SetDisplayMessageRequest(t *testing.T) {
+	t.Parallel()
+
+	checkRoundTrip(
+		t,
+		"SetDisplayMessageRequest",
+		roundTripRequest[setdisplaymessage.Request],
+	)
+}
+
+func TestPayload_SetDisplayMessageResponse(t *testing.T) {
+	t.Parallel()
+
+	checkRoundTrip(
+		t,
+		"SetDisplayMessageResponse",
+		roundTripResponse[setdisplaymessage.Response],
+	)
+}
+
+func TestPayload_UnpublishFirmwareRequest(t *testing.T) {
+	t.Parallel()
+
+	checkRoundTrip(
+		t,
+		"UnpublishFirmwareRequest",
+		roundTripRequest[unpublishfirmware.Request],
+	)
+}
+
+func TestPayload_UnpublishFirmwareResponse(t *testing.T) {
+	t.Parallel()
+
+	checkRoundTrip(
+		t,
+		"UnpublishFirmwareResponse",
+		roundTripResponse[unpublishfirmware.Response],
+	)
+}
+
+func TestPayload_UpdateFirmwareRequest(t *testing.T) {
+	t.Parallel()
+
+	checkRoundTrip(
+		t,
+		"UpdateFirmwareRequest",
+		roundTripRequest[updatefirmware.Request],
+	)
+}
+
+func TestPayload_UpdateFirmwareResponse(t *testing.T) {
+	t.Parallel()
+
+	checkRoundTrip(
+		t,
+		"UpdateFirmwareResponse",
+		roundTripResponse[updatefirmware.Response],
 	)
 }
