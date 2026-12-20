@@ -5,9 +5,12 @@ import (
 
 	"github.com/aasanchez/ocpp201messages/authorize"
 	"github.com/aasanchez/ocpp201messages/bootnotification"
+	"github.com/aasanchez/ocpp201messages/cancelreservation"
 	"github.com/aasanchez/ocpp201messages/certificatesigned"
+	"github.com/aasanchez/ocpp201messages/changeavailability"
 	"github.com/aasanchez/ocpp201messages/clearcache"
 	"github.com/aasanchez/ocpp201messages/clearvariablemonitoring"
+	"github.com/aasanchez/ocpp201messages/costupdated"
 	"github.com/aasanchez/ocpp201messages/customerinformation"
 	"github.com/aasanchez/ocpp201messages/datatransfer"
 	"github.com/aasanchez/ocpp201messages/deletecertificate"
@@ -19,14 +22,20 @@ import (
 	"github.com/aasanchez/ocpp201messages/getlog"
 	"github.com/aasanchez/ocpp201messages/getmonitoringreport"
 	"github.com/aasanchez/ocpp201messages/getreport"
+	"github.com/aasanchez/ocpp201messages/gettransactionstatus"
 	"github.com/aasanchez/ocpp201messages/getvariables"
 	"github.com/aasanchez/ocpp201messages/heartbeat"
 	"github.com/aasanchez/ocpp201messages/installcertificate"
 	"github.com/aasanchez/ocpp201messages/logstatusnotification"
+	"github.com/aasanchez/ocpp201messages/metervalues"
 	"github.com/aasanchez/ocpp201messages/notifycustomerinformation"
 	"github.com/aasanchez/ocpp201messages/notifyevent"
 	"github.com/aasanchez/ocpp201messages/notifymonitoringreport"
 	"github.com/aasanchez/ocpp201messages/notifyreport"
+	"github.com/aasanchez/ocpp201messages/requeststarttransaction"
+	"github.com/aasanchez/ocpp201messages/requeststoptransaction"
+	"github.com/aasanchez/ocpp201messages/reservationstatusupdate"
+	"github.com/aasanchez/ocpp201messages/reservenow"
 	"github.com/aasanchez/ocpp201messages/reset"
 	"github.com/aasanchez/ocpp201messages/securityeventnotification"
 	"github.com/aasanchez/ocpp201messages/sendlocallist"
@@ -37,6 +46,9 @@ import (
 	"github.com/aasanchez/ocpp201messages/setvariables"
 	"github.com/aasanchez/ocpp201messages/signcertificate"
 	"github.com/aasanchez/ocpp201messages/statusnotification"
+	"github.com/aasanchez/ocpp201messages/transactionevent"
+	"github.com/aasanchez/ocpp201messages/triggermessage"
+	"github.com/aasanchez/ocpp201messages/unlockconnector"
 )
 
 func TestPayload_AuthorizeRequest(t *testing.T) {
@@ -684,5 +696,241 @@ func TestPayload_SignCertificateResponse(t *testing.T) {
 		t,
 		"SignCertificateResponse",
 		roundTripResponse[signcertificate.Response],
+	)
+}
+
+func TestPayload_CancelReservationRequest(t *testing.T) {
+	t.Parallel()
+
+	checkRoundTrip(
+		t,
+		"CancelReservationRequest",
+		roundTripRequest[cancelreservation.Request],
+	)
+}
+
+func TestPayload_CancelReservationResponse(t *testing.T) {
+	t.Parallel()
+
+	checkRoundTrip(
+		t,
+		"CancelReservationResponse",
+		roundTripResponse[cancelreservation.Response],
+	)
+}
+
+func TestPayload_ChangeAvailabilityRequest(t *testing.T) {
+	t.Parallel()
+
+	checkRoundTrip(
+		t,
+		"ChangeAvailabilityRequest",
+		roundTripRequest[changeavailability.Request],
+	)
+}
+
+func TestPayload_ChangeAvailabilityResponse(t *testing.T) {
+	t.Parallel()
+
+	checkRoundTrip(
+		t,
+		"ChangeAvailabilityResponse",
+		roundTripResponse[changeavailability.Response],
+	)
+}
+
+func TestPayload_CostUpdatedRequest(t *testing.T) {
+	t.Parallel()
+
+	checkRoundTrip(
+		t,
+		"CostUpdatedRequest",
+		roundTripRequest[costupdated.Request],
+	)
+}
+
+func TestPayload_CostUpdatedResponse(t *testing.T) {
+	t.Parallel()
+
+	checkRoundTrip(
+		t,
+		"CostUpdatedResponse",
+		roundTripResponse[costupdated.Response],
+	)
+}
+
+func TestPayload_GetTransactionStatusRequest(t *testing.T) {
+	t.Parallel()
+
+	checkRoundTrip(
+		t,
+		"GetTransactionStatusRequest",
+		roundTripRequest[gettransactionstatus.Request],
+	)
+}
+
+func TestPayload_GetTransactionStatusResponse(t *testing.T) {
+	t.Parallel()
+
+	checkRoundTrip(
+		t,
+		"GetTransactionStatusResponse",
+		roundTripResponse[gettransactionstatus.Response],
+	)
+}
+
+func TestPayload_MeterValuesRequest(t *testing.T) {
+	t.Parallel()
+
+	checkRoundTrip(
+		t,
+		"MeterValuesRequest",
+		roundTripRequest[metervalues.Request],
+	)
+}
+
+func TestPayload_MeterValuesResponse(t *testing.T) {
+	t.Parallel()
+
+	checkRoundTrip(
+		t,
+		"MeterValuesResponse",
+		roundTripResponse[metervalues.Response],
+	)
+}
+
+func TestPayload_RequestStartTransactionRequest(t *testing.T) {
+	t.Parallel()
+
+	checkRoundTrip(
+		t,
+		"RequestStartTransactionRequest",
+		roundTripRequest[requeststarttransaction.Request],
+	)
+}
+
+func TestPayload_RequestStartTransactionResponse(t *testing.T) {
+	t.Parallel()
+
+	checkRoundTrip(
+		t,
+		"RequestStartTransactionResponse",
+		roundTripResponse[requeststarttransaction.Response],
+	)
+}
+
+func TestPayload_RequestStopTransactionRequest(t *testing.T) {
+	t.Parallel()
+
+	checkRoundTrip(
+		t,
+		"RequestStopTransactionRequest",
+		roundTripRequest[requeststoptransaction.Request],
+	)
+}
+
+func TestPayload_RequestStopTransactionResponse(t *testing.T) {
+	t.Parallel()
+
+	checkRoundTrip(
+		t,
+		"RequestStopTransactionResponse",
+		roundTripResponse[requeststoptransaction.Response],
+	)
+}
+
+func TestPayload_ReservationStatusUpdateRequest(t *testing.T) {
+	t.Parallel()
+
+	checkRoundTrip(
+		t,
+		"ReservationStatusUpdateRequest",
+		roundTripRequest[reservationstatusupdate.Request],
+	)
+}
+
+func TestPayload_ReservationStatusUpdateResponse(t *testing.T) {
+	t.Parallel()
+
+	checkRoundTrip(
+		t,
+		"ReservationStatusUpdateResponse",
+		roundTripResponse[reservationstatusupdate.Response],
+	)
+}
+
+func TestPayload_ReserveNowRequest(t *testing.T) {
+	t.Parallel()
+
+	checkRoundTrip(t, "ReserveNowRequest", roundTripRequest[reservenow.Request])
+}
+
+func TestPayload_ReserveNowResponse(t *testing.T) {
+	t.Parallel()
+
+	checkRoundTrip(
+		t,
+		"ReserveNowResponse",
+		roundTripResponse[reservenow.Response],
+	)
+}
+
+func TestPayload_TransactionEventRequest(t *testing.T) {
+	t.Parallel()
+
+	checkRoundTrip(
+		t,
+		"TransactionEventRequest",
+		roundTripRequest[transactionevent.Request],
+	)
+}
+
+func TestPayload_TransactionEventResponse(t *testing.T) {
+	t.Parallel()
+
+	checkRoundTrip(
+		t,
+		"TransactionEventResponse",
+		roundTripResponse[transactionevent.Response],
+	)
+}
+
+func TestPayload_TriggerMessageRequest(t *testing.T) {
+	t.Parallel()
+
+	checkRoundTrip(
+		t,
+		"TriggerMessageRequest",
+		roundTripRequest[triggermessage.Request],
+	)
+}
+
+func TestPayload_TriggerMessageResponse(t *testing.T) {
+	t.Parallel()
+
+	checkRoundTrip(
+		t,
+		"TriggerMessageResponse",
+		roundTripResponse[triggermessage.Response],
+	)
+}
+
+func TestPayload_UnlockConnectorRequest(t *testing.T) {
+	t.Parallel()
+
+	checkRoundTrip(
+		t,
+		"UnlockConnectorRequest",
+		roundTripRequest[unlockconnector.Request],
+	)
+}
+
+func TestPayload_UnlockConnectorResponse(t *testing.T) {
+	t.Parallel()
+
+	checkRoundTrip(
+		t,
+		"UnlockConnectorResponse",
+		roundTripResponse[unlockconnector.Response],
 	)
 }
