@@ -9,6 +9,8 @@ import (
 	"github.com/aasanchez/ocpp201messages/certificatesigned"
 	"github.com/aasanchez/ocpp201messages/changeavailability"
 	"github.com/aasanchez/ocpp201messages/clearcache"
+	"github.com/aasanchez/ocpp201messages/clearchargingprofile"
+	"github.com/aasanchez/ocpp201messages/clearedcharginglimit"
 	"github.com/aasanchez/ocpp201messages/clearvariablemonitoring"
 	"github.com/aasanchez/ocpp201messages/costupdated"
 	"github.com/aasanchez/ocpp201messages/customerinformation"
@@ -17,6 +19,8 @@ import (
 	"github.com/aasanchez/ocpp201messages/get15118evcertificate"
 	"github.com/aasanchez/ocpp201messages/getbasereport"
 	"github.com/aasanchez/ocpp201messages/getcertificatestatus"
+	"github.com/aasanchez/ocpp201messages/getchargingprofiles"
+	"github.com/aasanchez/ocpp201messages/getcompositeschedule"
 	"github.com/aasanchez/ocpp201messages/getinstalledcertificateids"
 	"github.com/aasanchez/ocpp201messages/getlocallistversion"
 	"github.com/aasanchez/ocpp201messages/getlog"
@@ -28,10 +32,14 @@ import (
 	"github.com/aasanchez/ocpp201messages/installcertificate"
 	"github.com/aasanchez/ocpp201messages/logstatusnotification"
 	"github.com/aasanchez/ocpp201messages/metervalues"
+	"github.com/aasanchez/ocpp201messages/notifycharginglimit"
 	"github.com/aasanchez/ocpp201messages/notifycustomerinformation"
+	"github.com/aasanchez/ocpp201messages/notifyevchargingneeds"
+	"github.com/aasanchez/ocpp201messages/notifyevchargingschedule"
 	"github.com/aasanchez/ocpp201messages/notifyevent"
 	"github.com/aasanchez/ocpp201messages/notifymonitoringreport"
 	"github.com/aasanchez/ocpp201messages/notifyreport"
+	"github.com/aasanchez/ocpp201messages/reportchargingprofiles"
 	"github.com/aasanchez/ocpp201messages/requeststarttransaction"
 	"github.com/aasanchez/ocpp201messages/requeststoptransaction"
 	"github.com/aasanchez/ocpp201messages/reservationstatusupdate"
@@ -39,6 +47,7 @@ import (
 	"github.com/aasanchez/ocpp201messages/reset"
 	"github.com/aasanchez/ocpp201messages/securityeventnotification"
 	"github.com/aasanchez/ocpp201messages/sendlocallist"
+	"github.com/aasanchez/ocpp201messages/setchargingprofile"
 	"github.com/aasanchez/ocpp201messages/setmonitoringbase"
 	"github.com/aasanchez/ocpp201messages/setmonitoringlevel"
 	"github.com/aasanchez/ocpp201messages/setnetworkprofile"
@@ -62,6 +71,8 @@ type RequestPayload interface {
 		certificatesigned.Request |
 		changeavailability.Request |
 		clearcache.Request |
+		clearchargingprofile.Request |
+		clearedcharginglimit.Request |
 		clearvariablemonitoring.Request |
 		costupdated.Request |
 		customerinformation.Request |
@@ -70,6 +81,8 @@ type RequestPayload interface {
 		get15118evcertificate.Request |
 		getbasereport.Request |
 		getcertificatestatus.Request |
+		getchargingprofiles.Request |
+		getcompositeschedule.Request |
 		getinstalledcertificateids.Request |
 		getlocallistversion.Request |
 		getlog.Request |
@@ -81,10 +94,14 @@ type RequestPayload interface {
 		installcertificate.Request |
 		logstatusnotification.Request |
 		metervalues.Request |
+		notifycharginglimit.Request |
 		notifycustomerinformation.Request |
+		notifyevchargingneeds.Request |
+		notifyevchargingschedule.Request |
 		notifyevent.Request |
 		notifymonitoringreport.Request |
 		notifyreport.Request |
+		reportchargingprofiles.Request |
 		requeststarttransaction.Request |
 		requeststoptransaction.Request |
 		reservationstatusupdate.Request |
@@ -92,6 +109,7 @@ type RequestPayload interface {
 		reset.Request |
 		securityeventnotification.Request |
 		sendlocallist.Request |
+		setchargingprofile.Request |
 		setmonitoringbase.Request |
 		setmonitoringlevel.Request |
 		setnetworkprofile.Request |
@@ -115,6 +133,8 @@ type ResponsePayload interface {
 		certificatesigned.Response |
 		changeavailability.Response |
 		clearcache.Response |
+		clearchargingprofile.Response |
+		clearedcharginglimit.Response |
 		clearvariablemonitoring.Response |
 		costupdated.Response |
 		customerinformation.Response |
@@ -123,6 +143,8 @@ type ResponsePayload interface {
 		get15118evcertificate.Response |
 		getbasereport.Response |
 		getcertificatestatus.Response |
+		getchargingprofiles.Response |
+		getcompositeschedule.Response |
 		getinstalledcertificateids.Response |
 		getlocallistversion.Response |
 		getlog.Response |
@@ -134,10 +156,14 @@ type ResponsePayload interface {
 		installcertificate.Response |
 		logstatusnotification.Response |
 		metervalues.Response |
+		notifycharginglimit.Response |
 		notifycustomerinformation.Response |
+		notifyevchargingneeds.Response |
+		notifyevchargingschedule.Response |
 		notifyevent.Response |
 		notifymonitoringreport.Response |
 		notifyreport.Response |
+		reportchargingprofiles.Response |
 		requeststarttransaction.Response |
 		requeststoptransaction.Response |
 		reservationstatusupdate.Response |
@@ -145,6 +171,7 @@ type ResponsePayload interface {
 		reset.Response |
 		securityeventnotification.Response |
 		sendlocallist.Response |
+		setchargingprofile.Response |
 		setmonitoringbase.Response |
 		setmonitoringlevel.Response |
 		setnetworkprofile.Response |
@@ -167,6 +194,8 @@ type encoderFunc func(value any) (json.RawMessage, bool, error)
 
 // decodeTarget decodes payload into target, a pointer to a
 // [RequestPayload] or a [ResponsePayload].
+//
+//nolint:funlen // The list has one decoder for each message.
 func decodeTarget(target any, payload json.RawMessage) error {
 	for _, decode := range []decoderFunc{
 		decodeAuthorize,
@@ -175,7 +204,9 @@ func decodeTarget(target any, payload json.RawMessage) error {
 		decodeCertificateSigned,
 		decodeChangeAvailability,
 		decodeClearCache,
+		decodeClearChargingProfile,
 		decodeClearVariableMonitoring,
+		decodeClearedChargingLimit,
 		decodeCostUpdated,
 		decodeCustomerInformation,
 		decodeDataTransfer,
@@ -183,6 +214,8 @@ func decodeTarget(target any, payload json.RawMessage) error {
 		decodeGet15118EVCertificate,
 		decodeGetBaseReport,
 		decodeGetCertificateStatus,
+		decodeGetChargingProfiles,
+		decodeGetCompositeSchedule,
 		decodeGetInstalledCertificateIds,
 		decodeGetLocalListVersion,
 		decodeGetLog,
@@ -194,10 +227,14 @@ func decodeTarget(target any, payload json.RawMessage) error {
 		decodeInstallCertificate,
 		decodeLogStatusNotification,
 		decodeMeterValues,
+		decodeNotifyChargingLimit,
 		decodeNotifyCustomerInformation,
+		decodeNotifyEVChargingNeeds,
+		decodeNotifyEVChargingSchedule,
 		decodeNotifyEvent,
 		decodeNotifyMonitoringReport,
 		decodeNotifyReport,
+		decodeReportChargingProfiles,
 		decodeRequestStartTransaction,
 		decodeRequestStopTransaction,
 		decodeReservationStatusUpdate,
@@ -205,6 +242,7 @@ func decodeTarget(target any, payload json.RawMessage) error {
 		decodeReset,
 		decodeSecurityEventNotification,
 		decodeSendLocalList,
+		decodeSetChargingProfile,
 		decodeSetMonitoringBase,
 		decodeSetMonitoringLevel,
 		decodeSetNetworkProfile,
@@ -225,6 +263,8 @@ func decodeTarget(target any, payload json.RawMessage) error {
 }
 
 // encodeValue encodes value, a [RequestPayload] or a [ResponsePayload].
+//
+//nolint:funlen // The list has one encoder for each message.
 func encodeValue(value any) (json.RawMessage, error) {
 	for _, encode := range []encoderFunc{
 		encodeAuthorize,
@@ -233,7 +273,9 @@ func encodeValue(value any) (json.RawMessage, error) {
 		encodeCertificateSigned,
 		encodeChangeAvailability,
 		encodeClearCache,
+		encodeClearChargingProfile,
 		encodeClearVariableMonitoring,
+		encodeClearedChargingLimit,
 		encodeCostUpdated,
 		encodeCustomerInformation,
 		encodeDataTransfer,
@@ -241,6 +283,8 @@ func encodeValue(value any) (json.RawMessage, error) {
 		encodeGet15118EVCertificate,
 		encodeGetBaseReport,
 		encodeGetCertificateStatus,
+		encodeGetChargingProfiles,
+		encodeGetCompositeSchedule,
 		encodeGetInstalledCertificateIds,
 		encodeGetLocalListVersion,
 		encodeGetLog,
@@ -252,10 +296,14 @@ func encodeValue(value any) (json.RawMessage, error) {
 		encodeInstallCertificate,
 		encodeLogStatusNotification,
 		encodeMeterValues,
+		encodeNotifyChargingLimit,
 		encodeNotifyCustomerInformation,
+		encodeNotifyEVChargingNeeds,
+		encodeNotifyEVChargingSchedule,
 		encodeNotifyEvent,
 		encodeNotifyMonitoringReport,
 		encodeNotifyReport,
+		encodeReportChargingProfiles,
 		encodeRequestStartTransaction,
 		encodeRequestStopTransaction,
 		encodeReservationStatusUpdate,
@@ -263,6 +311,7 @@ func encodeValue(value any) (json.RawMessage, error) {
 		encodeReset,
 		encodeSecurityEventNotification,
 		encodeSendLocalList,
+		encodeSetChargingProfile,
 		encodeSetMonitoringBase,
 		encodeSetMonitoringLevel,
 		encodeSetNetworkProfile,
