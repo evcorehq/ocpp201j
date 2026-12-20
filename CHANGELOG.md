@@ -49,6 +49,11 @@ with the section names of Conventional Changelog. The project follows
   ChangeAvailability, CostUpdated, GetTransactionStatus, MeterValues,
   RequestStartTransaction, RequestStopTransaction, ReservationStatusUpdate,
   ReserveNow, TransactionEvent, TriggerMessage and UnlockConnector. ([#6])
+- Add the payload codec of the smart charging messages:
+  ClearChargingProfile, ClearedChargingLimit, GetChargingProfiles,
+  GetCompositeSchedule, NotifyChargingLimit, NotifyEVChargingNeeds,
+  NotifyEVChargingSchedule, ReportChargingProfiles and SetChargingProfile.
+  ([#7])
 
 ### Build System
 
@@ -63,3 +68,4 @@ with the section names of Conventional Changelog. The project follows
 [#4]: https://github.com/evcorehq/ocpp201j/pull/4
 [#5]: https://github.com/evcorehq/ocpp201j/pull/5
 [#6]: https://github.com/evcorehq/ocpp201j/pull/6
+[#7]: https://github.com/evcorehq/ocpp201j/pull/7

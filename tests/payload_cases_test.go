@@ -9,6 +9,8 @@ import (
 	"github.com/aasanchez/ocpp201messages/certificatesigned"
 	"github.com/aasanchez/ocpp201messages/changeavailability"
 	"github.com/aasanchez/ocpp201messages/clearcache"
+	"github.com/aasanchez/ocpp201messages/clearchargingprofile"
+	"github.com/aasanchez/ocpp201messages/clearedcharginglimit"
 	"github.com/aasanchez/ocpp201messages/clearvariablemonitoring"
 	"github.com/aasanchez/ocpp201messages/costupdated"
 	"github.com/aasanchez/ocpp201messages/customerinformation"
@@ -17,6 +19,8 @@ import (
 	"github.com/aasanchez/ocpp201messages/get15118evcertificate"
 	"github.com/aasanchez/ocpp201messages/getbasereport"
 	"github.com/aasanchez/ocpp201messages/getcertificatestatus"
+	"github.com/aasanchez/ocpp201messages/getchargingprofiles"
+	"github.com/aasanchez/ocpp201messages/getcompositeschedule"
 	"github.com/aasanchez/ocpp201messages/getinstalledcertificateids"
 	"github.com/aasanchez/ocpp201messages/getlocallistversion"
 	"github.com/aasanchez/ocpp201messages/getlog"
@@ -28,10 +32,14 @@ import (
 	"github.com/aasanchez/ocpp201messages/installcertificate"
 	"github.com/aasanchez/ocpp201messages/logstatusnotification"
 	"github.com/aasanchez/ocpp201messages/metervalues"
+	"github.com/aasanchez/ocpp201messages/notifycharginglimit"
 	"github.com/aasanchez/ocpp201messages/notifycustomerinformation"
+	"github.com/aasanchez/ocpp201messages/notifyevchargingneeds"
+	"github.com/aasanchez/ocpp201messages/notifyevchargingschedule"
 	"github.com/aasanchez/ocpp201messages/notifyevent"
 	"github.com/aasanchez/ocpp201messages/notifymonitoringreport"
 	"github.com/aasanchez/ocpp201messages/notifyreport"
+	"github.com/aasanchez/ocpp201messages/reportchargingprofiles"
 	"github.com/aasanchez/ocpp201messages/requeststarttransaction"
 	"github.com/aasanchez/ocpp201messages/requeststoptransaction"
 	"github.com/aasanchez/ocpp201messages/reservationstatusupdate"
@@ -39,6 +47,7 @@ import (
 	"github.com/aasanchez/ocpp201messages/reset"
 	"github.com/aasanchez/ocpp201messages/securityeventnotification"
 	"github.com/aasanchez/ocpp201messages/sendlocallist"
+	"github.com/aasanchez/ocpp201messages/setchargingprofile"
 	"github.com/aasanchez/ocpp201messages/setmonitoringbase"
 	"github.com/aasanchez/ocpp201messages/setmonitoringlevel"
 	"github.com/aasanchez/ocpp201messages/setnetworkprofile"
@@ -932,5 +941,185 @@ func TestPayload_UnlockConnectorResponse(t *testing.T) {
 		t,
 		"UnlockConnectorResponse",
 		roundTripResponse[unlockconnector.Response],
+	)
+}
+
+func TestPayload_ClearChargingProfileRequest(t *testing.T) {
+	t.Parallel()
+
+	checkRoundTrip(
+		t,
+		"ClearChargingProfileRequest",
+		roundTripRequest[clearchargingprofile.Request],
+	)
+}
+
+func TestPayload_ClearChargingProfileResponse(t *testing.T) {
+	t.Parallel()
+
+	checkRoundTrip(
+		t,
+		"ClearChargingProfileResponse",
+		roundTripResponse[clearchargingprofile.Response],
+	)
+}
+
+func TestPayload_ClearedChargingLimitRequest(t *testing.T) {
+	t.Parallel()
+
+	checkRoundTrip(
+		t,
+		"ClearedChargingLimitRequest",
+		roundTripRequest[clearedcharginglimit.Request],
+	)
+}
+
+func TestPayload_ClearedChargingLimitResponse(t *testing.T) {
+	t.Parallel()
+
+	checkRoundTrip(
+		t,
+		"ClearedChargingLimitResponse",
+		roundTripResponse[clearedcharginglimit.Response],
+	)
+}
+
+func TestPayload_GetChargingProfilesRequest(t *testing.T) {
+	t.Parallel()
+
+	checkRoundTrip(
+		t,
+		"GetChargingProfilesRequest",
+		roundTripRequest[getchargingprofiles.Request],
+	)
+}
+
+func TestPayload_GetChargingProfilesResponse(t *testing.T) {
+	t.Parallel()
+
+	checkRoundTrip(
+		t,
+		"GetChargingProfilesResponse",
+		roundTripResponse[getchargingprofiles.Response],
+	)
+}
+
+func TestPayload_GetCompositeScheduleRequest(t *testing.T) {
+	t.Parallel()
+
+	checkRoundTrip(
+		t,
+		"GetCompositeScheduleRequest",
+		roundTripRequest[getcompositeschedule.Request],
+	)
+}
+
+func TestPayload_GetCompositeScheduleResponse(t *testing.T) {
+	t.Parallel()
+
+	checkRoundTrip(
+		t,
+		"GetCompositeScheduleResponse",
+		roundTripResponse[getcompositeschedule.Response],
+	)
+}
+
+func TestPayload_NotifyChargingLimitRequest(t *testing.T) {
+	t.Parallel()
+
+	checkRoundTrip(
+		t,
+		"NotifyChargingLimitRequest",
+		roundTripRequest[notifycharginglimit.Request],
+	)
+}
+
+func TestPayload_NotifyChargingLimitResponse(t *testing.T) {
+	t.Parallel()
+
+	checkRoundTrip(
+		t,
+		"NotifyChargingLimitResponse",
+		roundTripResponse[notifycharginglimit.Response],
+	)
+}
+
+func TestPayload_NotifyEVChargingNeedsRequest(t *testing.T) {
+	t.Parallel()
+
+	checkRoundTrip(
+		t,
+		"NotifyEVChargingNeedsRequest",
+		roundTripRequest[notifyevchargingneeds.Request],
+	)
+}
+
+func TestPayload_NotifyEVChargingNeedsResponse(t *testing.T) {
+	t.Parallel()
+
+	checkRoundTrip(
+		t,
+		"NotifyEVChargingNeedsResponse",
+		roundTripResponse[notifyevchargingneeds.Response],
+	)
+}
+
+func TestPayload_NotifyEVChargingScheduleRequest(t *testing.T) {
+	t.Parallel()
+
+	checkRoundTrip(
+		t,
+		"NotifyEVChargingScheduleRequest",
+		roundTripRequest[notifyevchargingschedule.Request],
+	)
+}
+
+func TestPayload_NotifyEVChargingScheduleResponse(t *testing.T) {
+	t.Parallel()
+
+	checkRoundTrip(
+		t,
+		"NotifyEVChargingScheduleResponse",
+		roundTripResponse[notifyevchargingschedule.Response],
+	)
+}
+
+func TestPayload_ReportChargingProfilesRequest(t *testing.T) {
+	t.Parallel()
+
+	checkRoundTrip(
+		t,
+		"ReportChargingProfilesRequest",
+		roundTripRequest[reportchargingprofiles.Request],
+	)
+}
+
+func TestPayload_ReportChargingProfilesResponse(t *testing.T) {
+	t.Parallel()
+
+	checkRoundTrip(
+		t,
+		"ReportChargingProfilesResponse",
+		roundTripResponse[reportchargingprofiles.Response],
+	)
+}
+
+func TestPayload_SetChargingProfileRequest(t *testing.T) {
+	t.Parallel()
+
+	checkRoundTrip(
+		t,
+		"SetChargingProfileRequest",
+		roundTripRequest[setchargingprofile.Request],
+	)
+}
+
+func TestPayload_SetChargingProfileResponse(t *testing.T) {
+	t.Parallel()
+
+	checkRoundTrip(
+		t,
+		"SetChargingProfileResponse",
+		roundTripResponse[setchargingprofile.Response],
 	)
 }
