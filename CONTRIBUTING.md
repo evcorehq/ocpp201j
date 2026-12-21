@@ -39,7 +39,7 @@ payload, include:
 
 ### Adding new public API
 
-- Add public API tests in `tests/` subdirectories using `package <name>_test`.
+- Add public API tests beside the code, in `package <name>_test`.
 - Add examples only when they improve discoverability.
 - Follow the constructor + validation pattern (`New*` returns `(T, error)`).
 
@@ -48,7 +48,8 @@ payload, include:
 If your change touches pointers, slices or maps:
 
 - Ensure constructors do not store caller-owned references.
-- Update `./tests_race` to cover the new/changed aliasing behavior.
+- Update the race tests (`race_*_test.go`) to cover the new or changed
+  aliasing behavior.
 
 ## Naming
 
@@ -56,22 +57,19 @@ Go names use the spelling of OCPP 2.0.1: `MessageId` (Part 4, Table 4),
 `IdToken`, `EvseId`. `golangci.yml` allows the initialisms "Id" and "Url"
 for this reason.
 
-## Opt-in suites
+## Tests
 
-This repo has opt-in suites. CI runs the race suite on every pull request and
-compiles the fuzz and benchmark suites; the Weekly workflow runs all three.
-Run them locally with:
-
-- Fuzz: `make test-fuzz` (`./tests_fuzz`, build tag `fuzz`)
-- Race: `make test-race` (`./tests_race`, build tag `race`)
-- Bench: `make test-bench` (`./tests_benchmark`, build tag `bench`)
+Follow [docs/testing.md](docs/testing.md). A change adds the tests that
+its section 3 asks for, in the same pull request, in a file of the right
+level. Run `make check` before you push; `make test-fuzz` and
+`make test-bench` when you touch a parser or a named hot path.
 
 The payload fuzzer decodes each of the 128 payloads with `DecodeRequest` or
 `DecodeResponse`. Each input that decodes must encode, and the encoded
 payload must decode and encode again to the same bytes. Each error must
 hold a `*PayloadError` with an ErrorCode of Table 8. Its seeds,
-`tests_fuzz/seeds/payloads.json`, are the payloads of
-`tests/testdata/payloads`: change both together.
+`testdata/seeds/payloads.json`, are the payloads of `testdata/payloads`:
+change both together.
 
 ## API changes
 
@@ -120,7 +118,7 @@ tag is signed and annotated.
 2. Run `make release-check` on `main` and check the suggested version.
 3. Run `scripts/release.sh vX.Y.Z` on an up-to-date `main`. The script checks
    the tree, finds the `CHANGELOG.md` section of the version, runs
-   `make test-all`, creates the signed tag, pushes it and publishes the
+   `make check test`, creates the signed tag, pushes it and publishes the
    GitHub release with that section as notes.
 
 The Release workflow checks that a pushed `v*` tag is annotated and that
