@@ -87,6 +87,9 @@ func NewChargingStationIdentity(
 			Rule:    chargingStationIdentityRule,
 			Section: section311,
 			Err:     ErrInvalidChargingStationIdentity,
+
+			MessageType: unknownMessageType,
+			MessageId:   nil,
 		}
 	}
 

@@ -72,6 +72,9 @@ const (
 )
 
 const (
+	// unknownMessageType is the MessageType of a message whose type is not
+	// known.
+	unknownMessageType = 0
 	// emptyLength is the length of an empty JSON array.
 	emptyLength = 0
 	// firstByte is the index of the first byte of a JSON value.
@@ -121,6 +124,10 @@ const (
 // MessageTypeId, which wraps [ErrUnsupportedMessageType]: section 4.1.3 says
 // to ignore such a message, not to answer it.
 //
+// Each error of steps 3 and 4 names the MessageType of the message, and its
+// MessageId when it has a valid one, so that the application can answer a
+// Call that has a fault with a [CallError].
+//
 // Parse accepts an Action that is not one of the 64 messages of OCPP 2.0.1;
 // see [Action.IsValid].
 //
@@ -136,6 +143,23 @@ func Parse(data []byte) (Message, error) {
 		return nil, typeErr
 	}
 
+	message, err := parseMessage(messageType, elements)
+	if err != nil {
+		identify(err, messageType, elements)
+
+		return nil, err
+	}
+
+	return message, nil
+}
+
+// parseMessage returns the message of the given type in elements.
+//
+//nolint:ireturn // parseMessage returns one of the three message types.
+func parseMessage(
+	messageType MessageType,
+	elements []json.RawMessage,
+) (Message, error) {
 	if messageType == MessageTypeCall {
 		return parseCall(elements)
 	}
@@ -145,6 +169,44 @@ func Parse(data []byte) (Message, error) {
 	}
 
 	return parseCallError(elements)
+}
+
+// identify sets the MessageType and the MessageId of the message in elements
+// on each *ValidationError in err.
+func identify(
+	err error,
+	messageType MessageType,
+	elements []json.RawMessage,
+) {
+	causes := []error{err}
+	if joined, isJoined := err.(interface{ Unwrap() []error }); isJoined {
+		causes = joined.Unwrap()
+	}
+
+	messageId := readMessageId(elements)
+
+	for _, cause := range causes {
+		fault, isFault := errors.AsType[*ValidationError](cause)
+		if isFault {
+			fault.MessageType = messageType
+			fault.MessageId = messageId
+		}
+	}
+}
+
+// readMessageId returns the MessageId in elements, or nil if there is no valid
+// one.
+func readMessageId(elements []json.RawMessage) *MessageId {
+	if len(elements) <= messageIdIndex {
+		return nil
+	}
+
+	messageId, err := parseMessageId(elements[messageIdIndex])
+	if err != nil {
+		return nil
+	}
+
+	return &messageId
 }
 
 // parseWrapper returns the elements of the JSON array in data.
@@ -179,6 +241,9 @@ func parseMessageType(raw json.RawMessage) (MessageType, error) {
 			Rule:    messageTypeRule,
 			Section: section413,
 			Err:     ErrUnsupportedMessageType,
+
+			MessageType: unknownMessageType,
+			MessageId:   nil,
 		}
 	}
 

@@ -82,6 +82,19 @@ type ValidationError struct {
 	// Err is [ErrInvalidMessage], [ErrUnsupportedMessageType],
 	// [ErrInvalidChargingStationIdentity] or [ErrInvalidSignature].
 	Err error
+
+	// MessageType is the type of the message that [Parse] rejected. It is 0
+	// when Parse could not read it, and for an error of a constructor.
+	//
+	// Section 4.2.3 defines the CALLERROR as the answer to a CALL only: for a
+	// fault in a CALLRESULT or a CALLERROR there is no answer to send.
+	MessageType MessageType
+	// MessageId is the message ID of the message that [Parse] rejected, so
+	// that the application can answer a CALL with a [CallError] that has the
+	// same message ID (Table 7). It is nil when Parse could not read a valid
+	// message ID or a known MessageType, and for an error of a constructor.
+	// Then "the CALLERROR SHALL contain "-1" as MessageId" (section 4.2.3).
+	MessageId *MessageId
 }
 
 // Error returns the error in the form "field: invalid OCPP-J message (N
@@ -173,5 +186,8 @@ func invalid(field, value, rule, section string) *ValidationError {
 		Rule:    rule,
 		Section: section,
 		Err:     ErrInvalidMessage,
+
+		MessageType: unknownMessageType,
+		MessageId:   nil,
 	}
 }
