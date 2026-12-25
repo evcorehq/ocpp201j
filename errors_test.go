@@ -10,6 +10,9 @@ import (
 	"github.com/evcorehq/ocpp201j"
 )
 
+// noMessageType is the MessageType of an error with no message.
+const noMessageType = 0
+
 func TestValidationError_Error(t *testing.T) {
 	t.Parallel()
 
@@ -19,6 +22,9 @@ func TestValidationError_Error(t *testing.T) {
 		Rule:    "Unique message ID, maximum length of 36 characters.",
 		Section: "4.1.4",
 		Err:     ocpp201j.ErrInvalidMessage,
+
+		MessageType: noMessageType,
+		MessageId:   nil,
 	}
 
 	want := "MessageId: invalid OCPP-J message (6 bytes): unique message " +
@@ -38,6 +44,9 @@ func TestValidationError_Error_capitalWord(t *testing.T) {
 		Rule:    "MUST be valid.",
 		Section: "",
 		Err:     ocpp201j.ErrInvalidMessage,
+
+		MessageType: noMessageType,
+		MessageId:   nil,
 	}
 
 	want := "invalid OCPP-J message (1 byte): MUST be valid"
@@ -51,6 +60,7 @@ func TestValidationError_Error_empty(t *testing.T) {
 
 	err := &ocpp201j.ValidationError{
 		Field: "", Value: "", Rule: "", Section: "", Err: nil,
+		MessageType: noMessageType, MessageId: nil,
 	}
 
 	if want := " (0 bytes)"; err.Error() != want {
@@ -63,6 +73,7 @@ func TestValidationError_Error_oneLetterWord(t *testing.T) {
 
 	err := &ocpp201j.ValidationError{
 		Field: "", Value: "", Rule: "A rule.", Section: "", Err: nil,
+		MessageType: noMessageType, MessageId: nil,
 	}
 
 	if want := " (0 bytes): a rule"; err.Error() != want {
@@ -75,7 +86,9 @@ func TestValidationError_Unwrap(t *testing.T) {
 
 	err := &ocpp201j.ValidationError{
 		Field: "", Value: "", Rule: "", Section: "",
-		Err: ocpp201j.ErrUnsupportedMessageType,
+		Err:         ocpp201j.ErrUnsupportedMessageType,
+		MessageType: noMessageType,
+		MessageId:   nil,
 	}
 
 	if !errors.Is(err, ocpp201j.ErrUnsupportedMessageType) {

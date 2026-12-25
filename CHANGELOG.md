@@ -8,6 +8,12 @@ with the section names of Conventional Changelog. The project follows
 
 ## [Unreleased]
 
+### Features
+
+- `ValidationError` has the new fields `MessageType` and `MessageId`: the
+  type and the message ID of the message that `Parse` rejected, so that the
+  application can answer a CALL that has a fault with a CALLERROR.
+
 ### Build System
 
 - Add bats tests of the release scripts (`scripts/*.bats`, from the shared
