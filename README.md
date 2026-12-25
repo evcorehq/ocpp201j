@@ -32,7 +32,7 @@ the library of the part that states it:
 Every library follows its spec with the published errata. Where the
 libraries and the spec disagree, the spec wins: open an issue.
 
-**Status:** stable, v1.0.0. It covers Part 4 of OCPP 2.0.1 and the Payload
+**Status:** stable, v1.2.0. It covers Part 4 of OCPP 2.0.1 and the Payload
 of all 128 messages, checked against the official JSON schemas of Part 3.
 [CHANGELOG.md](CHANGELOG.md) lists each change.
 
