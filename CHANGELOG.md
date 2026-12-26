@@ -8,6 +8,10 @@ with the section names of Conventional Changelog. The project follows
 
 ## [Unreleased]
 
+### Build System
+
+- A release tag must have a signature of the maintainer again.
+
 ## [1.2.0] - 2026-12-26
 
 This release tells the application which message a fault belongs to.
