@@ -300,9 +300,8 @@ Weekly workflow fuzzes and benchmarks.
 GitHub Actions runs the same workflows as in the other OCPP libraries: CI
 (module hygiene, every test level under the race detector with a 90%
 coverage floor, golangci-lint v2.15.0, go vet also with `GOARCH=386` and the
-test-levels check, docs smoke with markdownlint, API diff, required
-checks), Dependency Review, Weekly Security, Weekly, Go Report Card and
-Release.
+test-levels check, docs smoke with markdownlint, API diff), Weekly
+Security, Weekly, Go Report Card and Release.
 
 ### Project Structure
 
