@@ -8,6 +8,11 @@ with the section names of Conventional Changelog. The project follows
 
 ## [Unreleased]
 
+### Documentation
+
+- The package has a runnable example that answers a message: it reads the
+  JSON text, checks the payload, builds the answer and writes it.
+
 ### Build System
 
 - A release tag must have a signature of the maintainer again.
