@@ -8,6 +8,8 @@ with the section names of Conventional Changelog. The project follows
 
 ## [Unreleased]
 
+## [1.2.2] - 2026-12-30
+
 ### Bug Fixes
 
 - The error of `DecodeRequest` and `DecodeResponse` joins at most 100 faults,
@@ -205,7 +207,8 @@ library.
   configuration, CI, Weekly, Security and Release workflows and release
   scripts shared with the other OCPP libraries. ([#1])
 
-[Unreleased]: https://github.com/evcorehq/ocpp201j/compare/v1.2.1...HEAD
+[Unreleased]: https://github.com/evcorehq/ocpp201j/compare/v1.2.2...HEAD
+[1.2.2]: https://github.com/evcorehq/ocpp201j/compare/v1.2.1...v1.2.2
 [1.2.1]: https://github.com/evcorehq/ocpp201j/compare/v1.2.0...v1.2.1
 [1.2.0]: https://github.com/evcorehq/ocpp201j/compare/v1.1.0...v1.2.0
 [1.1.0]: https://github.com/evcorehq/ocpp201j/compare/v1.0.0...v1.1.0
