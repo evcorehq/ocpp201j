@@ -23,6 +23,11 @@ with the section names of Conventional Changelog. The project follows
 - `Sign` and `Signature.Verify` return an error for a nil key pointer. They
   panicked.
 
+### Documentation
+
+- `CONTRIBUTING.md` says when the module path needs the major version, such as
+  `/v2`.
+
 ### Build System
 
 - `scripts/release.sh` stops when the Full tests workflow did not pass for the
@@ -34,6 +39,11 @@ with the section names of Conventional Changelog. The project follows
 - CI shows the last diagnostic of a tool also when its output has no line break
   at the end.
 - Use the main commit of `ocpp201messages`.
+- `scripts/release.sh` also stops for an untracked file, and removes the local
+  tag when no push address of origin has it, so the release can run again.
+- `make api-diff`, the check for a breaking change in CI and the annotations of
+  CI handle a base without a `go.mod`, a long list of commits and a file name
+  with a comma.
 
 ## [1.2.1] - 2026-12-28
 
