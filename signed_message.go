@@ -418,7 +418,7 @@ func readProtectedHeader(
 	var parameters map[string]json.RawMessage
 
 	err := json.Unmarshal(header, &parameters)
-	if err != nil || parameters == nil {
+	if err != nil || parameters == nil || !isJSON(header) {
 		return Signature{}, invalid(field, string(header), signedPayloadRule,
 			section71)
 	}
@@ -462,16 +462,14 @@ func readSignatureHeader(
 	var text string
 
 	err := json.Unmarshal(raw, &text)
-	if err == nil {
-		signature.certificateHash, err = base64.RawURLEncoding.DecodeString(
-			text,
-		)
-	}
+	hash, isValid := decodeBase64URL(text)
 
-	if err != nil || len(signature.certificateHash) != sha256.Size {
+	if err != nil || !isValid || len(hash) != sha256.Size {
 		return Signature{}, invalid(headerCertificateHash, string(raw),
 			certificateKeyRule, section74)
 	}
+
+	signature.certificateHash = hash
 
 	return signature, nil
 }
