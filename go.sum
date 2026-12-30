@@ -1,4 +1,4 @@
-github.com/evcorehq/ocpp201messages v1.1.2-0.20261230084833-1a97dc426c4f h1:AC92DsRycz9utYme/A0te/LvNH6j6wr5lmn3VyT39ck=
-github.com/evcorehq/ocpp201messages v1.1.2-0.20261230084833-1a97dc426c4f/go.mod h1:jisbxYY+ozZG3oidjhmwQU/kKM8jzoK1MgYw86QfOiQ=
+github.com/evcorehq/ocpp201messages v1.1.2 h1:symfxGDJ1N4HXL6ZYyoeqF0Bn7GERT/tsO/zOTKkX/I=
+github.com/evcorehq/ocpp201messages v1.1.2/go.mod h1:jisbxYY+ozZG3oidjhmwQU/kKM8jzoK1MgYw86QfOiQ=
 github.com/evcorehq/ocpp201types v1.2.0 h1:FlnY42ZJNuZJTBD3zHMAI4ZX3hSwF56fEYnuKn4IYFU=
 github.com/evcorehq/ocpp201types v1.2.0/go.mod h1:I8j/uSNguYnusCeYx3DDpcf6uBhDC1XKwdC+H12UOp0=
