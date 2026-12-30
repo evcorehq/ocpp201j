@@ -99,29 +99,8 @@ func optionalDecimal(value *types.Decimal) *json.Number {
 	return &number
 }
 
-// decimalNumber returns value as a JSON number. NewDecimal accepts a plus
-// sign, leading zeros and a point with no digit on one side, such as "+5.",
-// which JSON does not (RFC 8259, section 6): decimalNumber writes such a
-// value as JSON allows, here "5", with the same digits.
+// decimalNumber returns value as a JSON number. String of a Decimal has the
+// form that JSON allows (RFC 8259, section 6).
 func decimalNumber(value types.Decimal) json.Number {
-	number := strings.TrimPrefix(value.String(), plusMark)
-
-	sign := ""
-	if unsigned, negative := strings.CutPrefix(number, minusMark); negative {
-		sign = minusMark
-		number = unsigned
-	}
-
-	integerPart, fractionPart, hasPoint := strings.Cut(number, pointMark)
-
-	integerPart = strings.TrimLeft(integerPart, zeroDigits)
-	if integerPart == "" {
-		integerPart = zeroDigits
-	}
-
-	if !hasPoint || fractionPart == "" {
-		return json.Number(sign + integerPart)
-	}
-
-	return json.Number(sign + integerPart + pointMark + fractionPart)
+	return json.Number(value.String())
 }

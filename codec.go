@@ -37,8 +37,8 @@ import (
 //   - Each value meets the rules of ocpp201types and ocpp201messages.
 //
 // It returns one error that joins a [*PayloadError] for each field that
-// breaks a rule. Each one names the ErrorCode of Table 8 for the fault and
-// wraps [ErrInvalidMessage].
+// breaks a rule, up to 100 of them. Each one names the ErrorCode of Table 8 for
+// the fault and wraps [ErrInvalidMessage].
 //
 //nolint:ireturn // P is a message type.
 func DecodeRequest[P RequestPayload](payload json.RawMessage) (P, error) {
