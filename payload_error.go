@@ -42,8 +42,9 @@ import (
 // decision of the application.
 //
 // A decode function can return one error that joins several *PayloadError
-// values, one for each field that breaks a rule. errors.AsType returns the
-// first one.
+// values, one for each field that breaks a rule. An error joins at most 100
+// of them: a Payload of 1 MiB can break a rule hundreds of thousands of times.
+// errors.AsType returns the first one.
 //
 // A *PayloadError wraps [ErrInvalidMessage], and also the
 // *ocpp201types.ValidationError that reports the fault when ocpp201types or

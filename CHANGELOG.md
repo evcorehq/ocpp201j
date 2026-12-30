@@ -8,6 +8,21 @@ with the section names of Conventional Changelog. The project follows
 
 ## [Unreleased]
 
+### Bug Fixes
+
+- The error of `DecodeRequest` and `DecodeResponse` joins at most 100 faults,
+  and `Parse` keeps no more elements than a message can have. One frame of 1 MiB
+  could take hundreds of MiB of memory.
+- Half of a surrogate pair, such as `"\ud800"`, is not valid JSON text. It was
+  read as U+FFFD, so the answer to a CALL had another MessageId (section 4.1.4).
+- `EncodeRequest` and `EncodeResponse` leave out an optional field without a
+  value: `data` that is `null`, `{}` or `[]`, and an empty `modem`,
+  `unitOfMeasure` or `chargingProfileCriteria` (section 4.1.5).
+- `EncodeRequest` and `EncodeResponse` refuse data and customData that are not
+  UTF-8 (section 4.1.2), and the error names the field.
+- `Sign` and `Signature.Verify` return an error for a nil key pointer. They
+  panicked.
+
 ### Build System
 
 - `scripts/release.sh` stops when the Full tests workflow did not pass for the
@@ -18,6 +33,7 @@ with the section names of Conventional Changelog. The project follows
 - CI also shows the compile errors of `go vet` at their line in the pull request.
 - CI shows the last diagnostic of a tool also when its output has no line break
   at the end.
+- Use the main commit of `ocpp201messages`.
 
 ## [1.2.1] - 2026-12-28
 

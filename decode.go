@@ -89,19 +89,42 @@ const (
 // cardinality, such as "0..4".
 const cardinalitySeparator = ".."
 
-// decoder collects the faults of one Payload.
+// maxFaults is the largest number of faults that an error for one Payload
+// joins. A Payload of 1 MiB can hold 300,000 empty items, and an error for each
+// of them would take hundreds of MiB.
+const maxFaults = 100
+
+// decoder collects the faults of one Payload, up to maxFaults.
 type decoder struct {
 	errs []error
+	// faults is the number of all faults, also of those that errs leaves
+	// out.
+	faults int
+}
+
+// newDecoder returns a decoder without a fault.
+func newDecoder() *decoder {
+	return &decoder{errs: nil, faults: noFaults}
 }
 
 // add records a fault.
 func (d *decoder) add(err *PayloadError) {
-	d.errs = append(d.errs, err)
+	d.faults++
+
+	if len(d.errs) < maxFaults {
+		d.errs = append(d.errs, err)
+	}
 }
 
 // count returns the number of faults so far.
 func (d *decoder) count() int {
-	return len(d.errs)
+	return d.faults
+}
+
+// isFull tells that the error has room for no other fault, so the rest of a
+// list does not need to be read.
+func (d *decoder) isFull() bool {
+	return d.faults >= maxFaults
 }
 
 // err returns the faults joined, or nil.
@@ -299,6 +322,10 @@ func (obj *object) take(name string) (json.RawMessage, bool) {
 // object does not define (section 9), in the order of their names.
 func (obj *object) finish() {
 	for _, name := range slices.Sorted(maps.Keys(obj.fields)) {
+		if obj.dec.isFull() {
+			return
+		}
+
 		obj.dec.fault(
 			ErrorCodeProtocolError,
 			joinPath(obj.path, name),
@@ -384,22 +411,34 @@ func (obj *object) takeOptional(name string) (json.RawMessage, bool) {
 		return nil, false
 	}
 
-	var compact bytes.Buffer
+	if isEmptyValue(raw) {
+		obj.dec.typeFault(
+			joinPath(obj.path, name), string(raw),
+			emptyFieldRule, specName+section415,
+		)
 
-	compactErr := json.Compact(&compact, raw)
-	if compactErr == nil {
-		switch compact.String() {
-		case jsonNull, jsonEmptyObject, jsonEmptyArray:
-			obj.dec.typeFault(
-				joinPath(obj.path, name), string(raw),
-				emptyFieldRule, specName+section415,
-			)
-
-			return nil, false
-		}
+		return nil, false
 	}
 
 	return raw, true
+}
+
+// isEmptyValue tells whether raw is null, {} or [], which section 4.1.5 does
+// not allow for an optional field.
+func isEmptyValue(raw json.RawMessage) bool {
+	var compact bytes.Buffer
+
+	compactErr := json.Compact(&compact, raw)
+	if compactErr != nil {
+		return false
+	}
+
+	switch compact.String() {
+	case jsonNull, jsonEmptyObject, jsonEmptyArray:
+		return true
+	default:
+		return false
+	}
 }
 
 // jsonText returns the JSON string in raw. It records a
@@ -549,15 +588,33 @@ func list[T any](
 			return nil, false
 		}
 
-		before := obj.dec.count()
-		values := make([]T, len(items))
+		return listItems(obj, path, items, item)
+	}
+}
 
-		for index, itemRaw := range items {
-			values[index], _ = item(obj, indexPath(path, index), itemRaw)
+// listItems reads the items of the list at path of obj with item. It stops when
+// the error has room for no other fault.
+func listItems[T any](
+	obj *object,
+	path string,
+	items []json.RawMessage,
+	item valueParser[T],
+) ([]T, bool) {
+	before := obj.dec.count()
+	// The values take much more memory than their JSON text, so a long list
+	// of empty items gets no room before its items are read.
+	values := make([]T, emptyLength, min(len(items), maxFaults))
+
+	for index, raw := range items {
+		if obj.dec.isFull() {
+			return nil, false
 		}
 
-		return values, obj.dec.count() == before
+		value, _ := item(obj, indexPath(path, index), raw)
+		values = append(values, value)
 	}
+
+	return values, obj.dec.count() == before
 }
 
 // maxItems returns the maximum of the cardinality card, such as 4 for

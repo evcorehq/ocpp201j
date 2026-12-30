@@ -122,7 +122,7 @@ func encodeChargingStationType(
 		Model:           text(value.Model()),
 		VendorName:      text(value.VendorName()),
 		FirmwareVersion: optionalText(value.FirmwareVersion()),
-		Modem:           optionalClass(value.Modem(), encodeModemType),
+		Modem:           optionalForm(value.Modem(), encodeModemType),
 		CustomData:      optionalCustomData(value.CustomData()),
 	}
 }

@@ -67,12 +67,16 @@ func DecodeResponse[P ResponsePayload](payload json.RawMessage) (P, error) {
 // to use as the Payload of [NewCall]. It writes the fields in the order of
 // the tables of Part 2, leaves out each optional field that is not set and
 // each optional list that is empty (Part 4, section 4.1.5), and writes
-// "{}" for a message with no fields.
+// "{}" for a message with no fields. An optional class or data without a value
+// is empty too, so it is left out.
 //
 // A message built with its constructor always encodes. EncodeRequest
 // returns an error that joins a [*PayloadError] for each rule that payload
 // breaks only for a value that no constructor returns, such as the zero
-// value of bootnotification.Request, whose reason is empty.
+// value of bootnotification.Request, whose reason is empty, and for data or
+// customData that is not JSON encoded with UTF-8 (Part 4, section 4.1.2). The
+// Field of such a fault starts at the data or the customData, not at the
+// message.
 func EncodeRequest[P RequestPayload](payload P) (json.RawMessage, error) {
 	return encodeValue(payload)
 }
@@ -97,7 +101,7 @@ func decodeInto[F, P any](
 	read func(obj *object) F,
 	build func(F) (P, error),
 ) error {
-	dec := &decoder{errs: nil}
+	dec := newDecoder()
 
 	obj, isObject := openPayload(dec, payload, section)
 	if !isObject {

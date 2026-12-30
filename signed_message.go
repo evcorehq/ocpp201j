@@ -7,6 +7,7 @@ import (
 	"encoding/base64"
 	"encoding/json"
 	"errors"
+	"reflect"
 	"strings"
 )
 
@@ -216,6 +217,15 @@ func Sign(
 	}, nil
 }
 
+// isNilKey tells whether key is nil or holds a nil pointer, such as a key that
+// was not loaded. Its Public method would panic.
+func isNilKey(key crypto.Signer) bool {
+	value := reflect.ValueOf(key)
+
+	return !value.IsValid() ||
+		value.Kind() == reflect.Pointer && value.IsNil()
+}
+
 // newProtectedHeader returns the JWS Protected Header of a signed message,
 // after it checks algorithm, key and certificate.
 func newProtectedHeader(
@@ -225,7 +235,7 @@ func newProtectedHeader(
 	key crypto.Signer,
 	certificate *x509.Certificate,
 ) (protectedHeader, error) {
-	if key == nil {
+	if isNilKey(key) {
 		return protectedHeader{}, invalid(
 			headerAlgorithm, algorithm.String(), algorithmRule, section73,
 		)

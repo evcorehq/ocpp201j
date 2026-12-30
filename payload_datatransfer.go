@@ -17,17 +17,17 @@ const (
 // dataTransferRequestJSON is the JSON form of DataTransferRequest (Messages
 // 1.13.1).
 type dataTransferRequestJSON struct {
-	MessageId  *string         `json:"messageId,omitempty"`
-	Data       json.RawMessage `json:"data,omitempty"`
-	VendorId   string          `json:"vendorId"`
-	CustomData customDataJSON  `json:"customData,omitempty"`
+	MessageId  *string        `json:"messageId,omitempty"`
+	Data       anyJSON        `json:"data,omitempty"`
+	VendorId   string         `json:"vendorId"`
+	CustomData customDataJSON `json:"customData,omitempty"`
 }
 
 // dataTransferResponseJSON is the JSON form of DataTransferResponse (Messages
 // 1.13.2).
 type dataTransferResponseJSON struct {
 	Status     string              `json:"status"`
-	Data       json.RawMessage     `json:"data,omitempty"`
+	Data       anyJSON             `json:"data,omitempty"`
 	StatusInfo *statusInfoTypeJSON `json:"statusInfo,omitempty"`
 	CustomData customDataJSON      `json:"customData,omitempty"`
 }
@@ -145,7 +145,7 @@ func formDataTransferRequest(
 ) dataTransferRequestJSON {
 	return dataTransferRequestJSON{
 		MessageId:  optionalText(fields.MessageId),
-		Data:       fields.Data,
+		Data:       optionalAnyJSON(fields.Data),
 		VendorId:   text(fields.VendorId),
 		CustomData: optionalCustomData(fields.CustomData),
 	}
@@ -158,7 +158,7 @@ func formDataTransferResponse(
 ) dataTransferResponseJSON {
 	return dataTransferResponseJSON{
 		Status:     enum(fields.Status),
-		Data:       fields.Data,
+		Data:       optionalAnyJSON(fields.Data),
 		StatusInfo: optionalClass(fields.StatusInfo, encodeStatusInfoType),
 		CustomData: optionalCustomData(fields.CustomData),
 	}
