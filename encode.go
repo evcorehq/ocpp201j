@@ -2,8 +2,19 @@ package ocpp201j
 
 import (
 	"encoding/json"
+	"errors"
+	"maps"
+	"reflect"
+	"slices"
+	"unicode/utf8"
 
 	types "github.com/evcorehq/ocpp201types"
+)
+
+// Names of the fields whose value the application gives as JSON text.
+const (
+	dataField       = "data"
+	customDataField = "customData"
 )
 
 // textValue is a primitive string type of ocpp201types, such as String20 or
@@ -104,9 +115,77 @@ func dateTimeText(value types.DateTime) string {
 	return value.String()
 }
 
+// optionalForm returns the JSON form of value, or nil if value is nil or has no
+// field: "{}" is not allowed for an optional field (section 4.1.5). It is for
+// the classes in which every field is optional.
+func optionalForm[T, J any](value *T, encode func(T) J) *J {
+	form := optionalClass(value, encode)
+	if form == nil || reflect.ValueOf(*form).IsZero() {
+		return nil
+	}
+
+	return form
+}
+
+// anyJSON is the JSON form of a field of type anyType: its JSON text.
+type anyJSON json.RawMessage
+
+// MarshalJSON implements [json.Marshaler]. It refuses a value that is not JSON
+// encoded with UTF-8.
+func (value anyJSON) MarshalJSON() ([]byte, error) {
+	if !isJSON(value) {
+		return nil, notJSON(dataField, string(value))
+	}
+
+	return value, nil
+}
+
+// optionalAnyJSON returns the JSON form of value, or nil for a value that is
+// left out: null, {} or [] (section 4.1.5).
+func optionalAnyJSON(value json.RawMessage) anyJSON {
+	if isEmptyValue(value) {
+		return nil
+	}
+
+	return anyJSON(value)
+}
+
 // customDataJSON is the JSON form of a CustomDataType: vendorId, a string,
 // and the other properties, each as its JSON text, by name (section 9).
 type customDataJSON map[string]any
+
+// MarshalJSON implements [json.Marshaler]. It refuses a name and a value that
+// are not JSON encoded with UTF-8: encoding/json would write a wrong name with
+// U+FFFD, so two names could become one.
+func (form customDataJSON) MarshalJSON() ([]byte, error) {
+	for _, name := range slices.Sorted(maps.Keys(form)) {
+		if !utf8.ValidString(name) {
+			return nil, notJSON(customDataField, name)
+		}
+
+		property, isText := form[name].(json.RawMessage)
+		if isText && !isJSON(property) {
+			return nil, notJSON(
+				joinPath(customDataField, name), string(property),
+			)
+		}
+	}
+
+	return marshalPayload(map[string]any(form))
+}
+
+// notJSON returns the fault of a value of field that is not JSON encoded with
+// UTF-8 (section 4.1.2).
+func notJSON(field, value string) *PayloadError {
+	return &PayloadError{
+		Field:     field,
+		Value:     value,
+		ErrorCode: ErrorCodeFormatViolation,
+		Rule:      jsonRule,
+		Section:   specName + section412,
+		Err:       ErrInvalidMessage,
+	}
+}
 
 // encodeCustomData returns the JSON form of value. The property vendorId
 // holds the vendorId of value, also when the other properties have a
@@ -133,17 +212,16 @@ func optionalCustomData(value *types.CustomDataType) customDataJSON {
 }
 
 // marshalPayload returns the JSON text of value, the JSON form of a
-// message. It fails only when a property of a customData is not valid
-// JSON: a FormatViolation.
+// message. It fails only when data or a customData is not JSON encoded with
+// UTF-8: a FormatViolation.
 func marshalPayload(value any) (json.RawMessage, error) {
 	data, err := json.Marshal(value)
-	if err != nil {
-		dec := &decoder{errs: nil}
-		dec.fault(
-			ErrorCodeFormatViolation, "", "", jsonRule, specName+section412,
-		)
+	if fault, isFault := errors.AsType[*PayloadError](err); isFault {
+		return nil, errors.Join(fault)
+	}
 
-		return nil, dec.err()
+	if err != nil {
+		return nil, errors.Join(notJSON("", ""))
 	}
 
 	return data, nil
@@ -156,7 +234,7 @@ func checkBuild(section string, err error) error {
 		return nil
 	}
 
-	dec := &decoder{errs: nil}
+	dec := newDecoder()
 	dec.buildFaults("", partTwo+section, err)
 
 	return dec.err()

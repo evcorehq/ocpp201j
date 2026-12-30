@@ -159,7 +159,7 @@ func formClearChargingProfileRequest(
 ) clearChargingProfileRequestJSON {
 	return clearChargingProfileRequestJSON{
 		ChargingProfileId: optionalInteger(fields.ChargingProfileId),
-		ChargingProfileCriteria: optionalClass(
+		ChargingProfileCriteria: optionalForm(
 			fields.ChargingProfileCriteria,
 			encodeClearChargingProfileType,
 		),

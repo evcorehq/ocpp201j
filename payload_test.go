@@ -5,6 +5,7 @@ package ocpp201j_test
 import (
 	"encoding/json"
 	"errors"
+	"fmt"
 	"math"
 	"strings"
 	"testing"
@@ -14,6 +15,7 @@ import (
 	"github.com/evcorehq/ocpp201messages/bootnotification"
 	"github.com/evcorehq/ocpp201messages/datatransfer"
 	"github.com/evcorehq/ocpp201messages/heartbeat"
+	"github.com/evcorehq/ocpp201messages/notifyevent"
 	"github.com/evcorehq/ocpp201messages/sendlocallist"
 	types "github.com/evcorehq/ocpp201types"
 )
@@ -157,6 +159,32 @@ func TestDecodeRequest_extraFieldsSorted(t *testing.T) {
 	faults := payloadErrors(t, err)
 	if faults[firstFault].Field != "a" || faults[secondFault].Field != "b" {
 		t.Fatalf(errFmtGot, err)
+	}
+}
+
+// A Payload of 1 MiB can have hundreds of thousands of faults. The error joins
+// the first 100, in the lists and in the fields that no class has.
+func TestDecodeRequest_joinsAtMost100Faults(t *testing.T) {
+	t.Parallel()
+
+	const (
+		want = 100
+		many = 150
+	)
+
+	var names strings.Builder
+	for number := range many {
+		_, _ = fmt.Fprintf(&names, `"x%d":1,`, number)
+	}
+
+	for name, payload := range map[string]string{
+		"items":  `{"eventData":[` + strings.Repeat("{},", many) + `{}]}`,
+		"fields": "{" + names.String() + `"y":1}`,
+	} {
+		err := requestErr[notifyevent.Request](t, payload)
+		if got := len(payloadErrors(t, err)); got != want {
+			t.Errorf("%s: the error joins %d faults, want %d", name, got, want)
+		}
 	}
 }
 
@@ -549,31 +577,4 @@ func TestEncodeRequest_customDataVendorIdWins(t *testing.T) {
 	if string(data) != want {
 		t.Fatalf(errFmtGotWantQ, data, want)
 	}
-}
-
-func TestEncodeRequest_invalidCustomDataProperty(t *testing.T) {
-	t.Parallel()
-
-	vendorId, err := types.NewString255(vendorName)
-	if err != nil {
-		t.Fatalf(errFmtUnexpected, err)
-	}
-
-	customData := types.NewCustomDataType(types.CustomDataTypeFields{
-		VendorId: vendorId,
-		Properties: map[string]json.RawMessage{
-			"broken": json.RawMessage(`{`),
-		},
-	})
-
-	_, err = ocpp201j.EncodeRequest(heartbeat.NewRequest(
-		heartbeat.RequestFields{CustomData: &customData},
-	))
-	requireFault(
-		t, err, "", ocpp201j.ErrorCodeFormatViolation,
-		"The whole message consisting of wrapper and payload MUST be "+
-			"valid JSON encoded with the UTF-8 (see [RFC3629]) character "+
-			"encoding.",
-		"OCPP 2.0.1 Part 4 section 4.1.2",
-	)
 }

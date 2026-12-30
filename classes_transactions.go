@@ -536,7 +536,7 @@ func encodeSampledValueType(value types.SampledValueType) sampledValueTypeJSON {
 			value.SignedMeterValue(),
 			encodeSignedMeterValueType,
 		),
-		UnitOfMeasure: optionalClass(
+		UnitOfMeasure: optionalForm(
 			value.UnitOfMeasure(),
 			encodeUnitOfMeasureType,
 		),
