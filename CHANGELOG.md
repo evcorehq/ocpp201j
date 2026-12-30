@@ -23,6 +23,7 @@ with the section names of Conventional Changelog. The project follows
   ([#38](https://github.com/evcorehq/ocpp201j/pull/38))
 - `ExtractSigned` refuses a `<SignedPayload>` whose `protected`, `payload` or
   `signature` is `null` (section 7.1; RFC 7515, section 7.2.1).
+  ([#39](https://github.com/evcorehq/ocpp201j/pull/39))
 
 ### Build System
 
