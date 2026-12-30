@@ -22,6 +22,8 @@ with the section names of Conventional Changelog. The project follows
   UTF-8 (section 4.1.2), and the error names the field.
 - `Sign` and `Signature.Verify` return an error for a nil key pointer. They
   panicked.
+- An integer with a huge exponent, such as `1e9223372036854775807`, is out of
+  range. It made `DecodePayload` panic.
 
 ### Build System
 
