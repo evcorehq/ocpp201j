@@ -25,6 +25,11 @@ with the section names of Conventional Changelog. The project follows
 - An integer with a huge exponent, such as `1e9223372036854775807`, is out of
   range. It made `DecodeRequest` and `DecodeResponse` panic.
 
+### Documentation
+
+- `CONTRIBUTING.md` says when the module path needs the major version, such as
+  `/v2`.
+
 ### Build System
 
 - `scripts/release.sh` stops when the Full tests workflow did not pass for the
@@ -36,6 +41,12 @@ with the section names of Conventional Changelog. The project follows
 - CI shows the last diagnostic of a tool also when its output has no line break
   at the end.
 - Use the main commit of `ocpp201messages`.
+- `scripts/release.sh` also stops for an untracked file, and removes the local
+  tag when a hook or a rule declines it at every push address of origin, so the
+  release can run again.
+- `make api-diff`, the check for a breaking change in CI and the annotations of
+  CI handle a base without a `go.mod`, a long list of commits and a file name
+  with a comma.
 
 ## [1.2.1] - 2026-12-28
 
