@@ -35,6 +35,12 @@ with the section names of Conventional Changelog. The project follows
   `signature` is `null` (section 7.1; RFC 7515, section 7.2.1).
   Before, it read `null` as empty text.
   ([#39](https://github.com/evcorehq/ocpp201j/pull/39))
+- `DecodeRequest` refuses a PublishFirmwareStatusNotificationRequest with status
+  Published and no location: "Required if status is Published" (Part 2,
+  Messages, section 1.42.1). The rule is the one of `ocpp201messages` v1.1.3.
+- `DecodeRequest` and `DecodeResponse` accept a dateTime with a leap second,
+  such as `2016-12-31T23:59:60Z` (RFC 3339, section 5.7). The rule is the one of
+  `ocpp201types` v1.2.2.
 
 ### Build System
 
