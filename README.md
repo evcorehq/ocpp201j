@@ -263,7 +263,7 @@ make test-race          # Every level with the race detector
 make test-coverage      # Every level under -race, each package held to its floor
 make test-coverage-html # HTML coverage report, in reports/coverage.html
 make test-example       # Example tests (the godoc examples)
-make test-fuzz          # Each fuzz target for FUZZ_TIME (default 5s)
+make test-fuzz          # Each fuzz target for FUZZ_TIME (default 100000x, inputs)
 make test-bench         # Benchmarks, in reports/bench.txt
 make lint               # golangci-lint, go vet (also GOARCH=386), test levels
 make lint-md            # markdownlint on every Markdown file
