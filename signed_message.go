@@ -343,7 +343,8 @@ func signPayload(
 func ExtractSigned(call Call) (Call, Signature, error) {
 	action := Action(strings.TrimSuffix(string(call.action), signedSuffix))
 
-	if !call.action.IsSigned() || action.IsSigned() {
+	if !call.action.IsSigned() ||
+		strings.HasSuffix(string(action), signedSuffix) {
 		return Call{}, Signature{}, invalid(
 			fieldAction, string(call.action), signedActionRule, section71,
 		)
