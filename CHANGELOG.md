@@ -8,6 +8,8 @@ with the section names of Conventional Changelog. The project follows
 
 ## [Unreleased]
 
+## [1.2.3] - 2026-12-31
+
 ### Bug Fixes
 
 - `ExtractSigned` checks the member `header`, the JWS Unprotected Header. It
@@ -33,6 +35,14 @@ with the section names of Conventional Changelog. The project follows
   `signature` is `null` (section 7.1; RFC 7515, section 7.2.1).
   Before, it read `null` as empty text.
   ([#39](https://github.com/evcorehq/ocpp201j/pull/39))
+- `DecodeRequest` refuses a PublishFirmwareStatusNotificationRequest with status
+  Published and no location: "Required if status is Published" (Part 2,
+  Messages, section 1.42.1). The rule is the one of `ocpp201messages` v1.1.3.
+  ([#43](https://github.com/evcorehq/ocpp201j/pull/43))
+- `DecodeRequest` and `DecodeResponse` accept a dateTime with a leap second,
+  such as `2016-12-31T23:59:60Z` (RFC 3339, section 5.7). The rule is the one of
+  `ocpp201types` v1.2.2.
+  ([#43](https://github.com/evcorehq/ocpp201j/pull/43))
 
 ### Build System
 
@@ -246,7 +256,8 @@ library.
   configuration, CI, Weekly, Security and Release workflows and release
   scripts shared with the other OCPP libraries. ([#1])
 
-[Unreleased]: https://github.com/evcorehq/ocpp201j/compare/v1.2.2...HEAD
+[Unreleased]: https://github.com/evcorehq/ocpp201j/compare/v1.2.3...HEAD
+[1.2.3]: https://github.com/evcorehq/ocpp201j/compare/v1.2.2...v1.2.3
 [1.2.2]: https://github.com/evcorehq/ocpp201j/compare/v1.2.1...v1.2.2
 [1.2.1]: https://github.com/evcorehq/ocpp201j/compare/v1.2.0...v1.2.1
 [1.2.0]: https://github.com/evcorehq/ocpp201j/compare/v1.1.0...v1.2.0
