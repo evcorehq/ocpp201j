@@ -61,6 +61,11 @@ func decimalNotation(number string) string {
 		return number
 	}
 
+	// Zero is zero with every exponent.
+	if strings.Trim(mantissa, "-.0") == "" {
+		return zeroDigits
+	}
+
 	exponent, err := strconv.Atoi(exponentText)
 	if err != nil || exponent > maxExponent || exponent < -maxExponent {
 		return number

@@ -19,6 +19,9 @@ func TestDecimalNotation(t *testing.T) {
 		{"3e+2", "300"},
 		{"1e101", "1e101"},
 		{"1e-101", "1e-101"},
+		{"0e500", "0"},
+		{"-0.0E-500", "0"},
+		{"1e500", "1e500"},
 		{"1ex", "1ex"},
 	} {
 		if got := decimalNotation(test.number); got != test.want {

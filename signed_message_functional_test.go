@@ -11,6 +11,7 @@ import (
 	"crypto/rsa"
 	"crypto/sha256"
 	"crypto/x509"
+	"encoding/asn1"
 	"encoding/base64"
 	"encoding/json"
 	"errors"
@@ -130,10 +131,19 @@ func encode(text string) string {
 func bootCall(t *testing.T) ocpp201j.Call {
 	t.Helper()
 
+	return callOf(t, ocpp201j.ActionBootNotification, fnBootPayload)
+}
+
+// callOf returns a CALL with the sample message ID.
+func callOf(
+	t *testing.T,
+	action ocpp201j.Action,
+	payload string,
+) ocpp201j.Call {
+	t.Helper()
+
 	call, err := ocpp201j.NewCall(
-		fnMustMessageId(t, fnSampleId),
-		ocpp201j.ActionBootNotification,
-		json.RawMessage(fnBootPayload),
+		fnMustMessageId(t, fnSampleId), action, json.RawMessage(payload),
 	)
 	if err != nil {
 		t.Fatalf(fnErrFmtUnexpected, err)
@@ -388,6 +398,20 @@ func signCases(t *testing.T) map[string]signCase {
 	}
 }
 
+// Section 7.1 appends "-Signed" to the Action of a normal message.
+func TestSign_noNormalAction(t *testing.T) {
+	t.Parallel()
+
+	var noAction ocpp201j.Call
+
+	onlySuffix := callOf(t, "-Signed", fnEmptyObject)
+
+	for _, call := range []ocpp201j.Call{noAction, onlySuffix} {
+		_, err := ocpp201j.Sign(call, esAlgorithm, keys().ec256, nil)
+		fnCheckFieldSection(t, err, fnFieldAction, section71)
+	}
+}
+
 func TestSign_signerErrors(t *testing.T) {
 	t.Parallel()
 
@@ -403,6 +427,40 @@ func TestSign_signerErrors(t *testing.T) {
 	}, nil)
 	if err == nil {
 		t.Fatal(fnErrNoError)
+	}
+}
+
+// R and S of ES256 are 32 octets each (RFC 7518, section 3.4), and positive.
+func TestSign_signerOutOfRange(t *testing.T) {
+	t.Parallel()
+
+	const (
+		one   = 1
+		minus = -1
+		// limitBits is the size of R and S in bits.
+		limitBits = 256
+	)
+
+	fits := big.NewInt(one)
+	tooLarge := new(big.Int).Lsh(fits, limitBits)
+
+	for name, parts := range map[string]struct{ R, S *big.Int }{
+		"R too large": {R: tooLarge, S: fits},
+		"S too large": {R: fits, S: tooLarge},
+		"R zero":      {R: new(big.Int), S: fits},
+		"S negative":  {R: fits, S: big.NewInt(minus)},
+	} {
+		signature, err := asn1.Marshal(parts)
+		if err != nil {
+			t.Fatalf(fnErrFmtUnexpected, err)
+		}
+
+		_, err = ocpp201j.Sign(bootCall(t), esAlgorithm, failingSigner{
+			key: keys().ec256, signature: signature, err: nil,
+		}, nil)
+		if !errors.Is(err, ocpp201j.ErrInvalidSignature) {
+			t.Errorf("%s: %v, want ErrInvalidSignature", name, err)
+		}
 	}
 }
 
@@ -437,15 +495,9 @@ func checkSignedTwice(t *testing.T) {
 		payload := jws(`{"alg":"ES256","OCPPAction":"`+string(action)+
 			`","OCPPMessageTypedId":2}`, fnEmptyObject)
 
-		twice, err := ocpp201j.NewCall(
-			fnMustMessageId(t, fnSampleId), action+suffix,
-			json.RawMessage(payload),
-		)
-		if err != nil {
-			t.Fatalf(fnErrFmtUnexpected, err)
-		}
+		twice := callOf(t, action+suffix, payload)
 
-		_, _, err = ocpp201j.ExtractSigned(twice)
+		_, _, err := ocpp201j.ExtractSigned(twice)
 		fnCheckFieldSection(t, err, fnFieldAction, section71)
 	}
 }
