@@ -183,8 +183,10 @@ type flattenedJWS struct {
 // used for digital signatures."
 //
 // Sign returns a *ValidationError that wraps [ErrInvalidMessage] when the
-// Action of call is already signed, or when algorithm, key or certificate
-// breaks sections 7.3 and 7.4. It returns the error of key.Sign as it is.
+// Action of call is empty or already ends with "-Signed", or when algorithm,
+// key or certificate breaks sections 7.3 and 7.4. It returns the error of
+// key.Sign as it is, and an error that wraps [ErrInvalidSignature] when key
+// returns an R or S that does not fit ES256.
 //
 // Spec: OCPP 2.0.1 Part 4, sections 7.1, 7.3 and 7.4.
 func Sign(
@@ -193,7 +195,9 @@ func Sign(
 	key crypto.Signer,
 	certificate *x509.Certificate,
 ) (Call, error) {
-	if call.action.IsSigned() {
+	// The normal message needs an Action of its own, without the suffix.
+	if call.action == "" ||
+		strings.HasSuffix(string(call.action), signedSuffix) {
 		return Call{}, invalid(
 			fieldAction, string(call.action), signedActionRule, section71,
 		)

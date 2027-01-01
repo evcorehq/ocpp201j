@@ -8,6 +8,19 @@ with the section names of Conventional Changelog. The project follows
 
 ## [Unreleased]
 
+### Bug Fixes
+
+- A JSON number that is zero with a large exponent, such as `0e500`, is
+  accepted as 0. Before, the codec refused it.
+  ([#44](https://github.com/evcorehq/ocpp201j/pull/44))
+- `Sign` refuses an Action that is empty or only "-Signed" (section 7.1). Before,
+  it returned a message that `ExtractSigned` refuses.
+  ([#44](https://github.com/evcorehq/ocpp201j/pull/44))
+- `Sign` returns an error that wraps `ErrInvalidSignature` when the signer
+  returns an R or S that does not fit ES256 (RFC 7518, section 3.4). Before, it
+  panicked, or signed with a wrong value.
+  ([#44](https://github.com/evcorehq/ocpp201j/pull/44))
+
 ## [1.2.3] - 2026-12-31
 
 ### Bug Fixes
