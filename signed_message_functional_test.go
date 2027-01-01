@@ -458,8 +458,8 @@ func TestSign_signerOutOfRange(t *testing.T) {
 		_, err = ocpp201j.Sign(bootCall(t), esAlgorithm, failingSigner{
 			key: keys().ec256, signature: signature, err: nil,
 		}, nil)
-		if err == nil {
-			t.Errorf("%s: no error", name)
+		if !errors.Is(err, ocpp201j.ErrInvalidSignature) {
+			t.Errorf("%s: %v, want ErrInvalidSignature", name, err)
 		}
 	}
 }
